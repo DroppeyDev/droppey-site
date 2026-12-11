@@ -18,7 +18,7 @@ def mark(cls="mark", title=None):
     return (f'<svg class="{cls}" viewBox="0 0 56 40" {aria}>{t}<rect width="56" height="40" rx="12" fill="#E60008"/>'
             '<path d="M14 16Q20 24 26 16M30 16Q36 24 42 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>')
 
-def word(cls="word", fill="#0A0A0A"):
+def word(cls="word", fill="#F4F2EE"):
     return f'<svg class="{cls}" viewBox="0 -{CAP} {W} {CAP}" aria-hidden="true"><path fill="{fill}" d="{WPATH}"/></svg>'
 
 ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -60,8 +60,8 @@ def head(title, desc, path, lang="en", alt=None, ld=None, preload=None, robots="
 <meta name="robots" content="{robots},max-image-preview:large">
 <link rel="canonical" href="{url}">
 {alts}
-<meta name="theme-color" content="#F2F1EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#060607">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Droppey">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -85,7 +85,7 @@ def head(title, desc, path, lang="en", alt=None, ld=None, preload=None, robots="
 <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 {pre}
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
 {lds}
 </head>
 """
@@ -153,7 +153,7 @@ def footer(lang="en"):
   <a href="mailto:{EMAIL}" aria-label="Email Droppey">{ICON["mail"]}</a>
   <button class="top" type="button" aria-label="{"Do góry" if pl else "Back to top"}">{ICON["up"]}</button>
 </div>
-<script src="/assets/js/site.js?v=1" defer></script>
+<script src="/assets/js/site.js?v=2" defer></script>
 </body>
 </html>
 """
@@ -203,17 +203,19 @@ def hero_picture(alt):
   </picture>"""
 
 CONSOLE_FLOOR = """<svg viewBox="0 0 220 200" role="img" aria-label="Top-down floor map with robots, a cleared route and a person with right of way">
-  <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e7e4de" stroke-width=".8"/></pattern></defs>
+  <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#17171b" stroke-width=".8"/></pattern>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
   <rect width="220" height="200" fill="url(#g)"/>
-  <g fill="#e2ded6" stroke="#d3cec5" stroke-width=".8"><rect x="16" y="22" width="120" height="16" rx="3"/><rect x="16" y="66" width="120" height="16" rx="3"/><rect x="16" y="110" width="120" height="16" rx="3"/><rect x="16" y="154" width="120" height="16" rx="3"/></g>
-  <path id="rt" d="M30 52H150Q162 52 166 64V150" fill="none" stroke="#E60008" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
-  <circle cx="70" cy="96" r="14" fill="#E6000810" stroke="#E60008" stroke-width="1" stroke-dasharray="3 3"/>
-  <circle cx="70" cy="96" r="4" fill="#0a0a0a"/><path d="M66 103h8" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/>
-  <g><rect x="-7" y="-5" width="14" height="10" rx="2.5" fill="#0a0a0a"/><rect x="-7" y="-.8" width="14" height="1.6" fill="#E60008"/>
+  <g fill="#141418" stroke="#26262c" stroke-width=".8"><rect x="16" y="22" width="120" height="16" rx="3"/><rect x="16" y="66" width="120" height="16" rx="3"/><rect x="16" y="110" width="120" height="16" rx="3"/><rect x="16" y="154" width="120" height="16" rx="3"/></g>
+  <path d="M30 52H150Q162 52 166 64V150" fill="none" stroke="#E60008" stroke-width="3" opacity=".5" filter="url(#gl)"/>
+  <path id="rt" d="M30 52H150Q162 52 166 64V150" fill="none" stroke="#ff2e3a" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <circle cx="70" cy="96" r="14" fill="#E600081f" stroke="#ff2e3a" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="70" cy="96" r="3.6" fill="#f4f2ee"/>
+  <g><rect x="-7" y="-5" width="14" height="10" rx="2.5" fill="#f4f2ee"/><rect x="-7" y="-.8" width="14" height="1.6" fill="#E60008"/>
     <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#rt"/></animateMotion></g>
-  <g transform="translate(110 140)"><rect x="-7" y="-5" width="14" height="10" rx="2.5" fill="#0a0a0a"/><rect x="-7" y="-.8" width="14" height="1.6" fill="#E60008"/></g>
-  <g transform="translate(188 36)"><circle r="7" fill="#fff" stroke="#9a9ca1"/><circle r="2.2" fill="#9a9ca1"/></g>
-  <g transform="translate(192 172)"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="#fff" stroke="#9a9ca1"/></g>
+  <g transform="translate(110 140)"><rect x="-7" y="-5" width="14" height="10" rx="2.5" fill="#f4f2ee"/><rect x="-7" y="-.8" width="14" height="1.6" fill="#E60008"/></g>
+  <g transform="translate(188 36)"><circle r="7" fill="none" stroke="#5e5e66"/><circle r="2.2" fill="#5e5e66"/></g>
+  <g transform="translate(192 172)"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="none" stroke="#5e5e66"/></g>
 </svg>"""
 
 def console(lang="en"):
@@ -271,7 +273,7 @@ def home_en():
   <div class="wrap hero-inner">
     <div>
       <span class="label">The referee and black box for the floor</span>
-      <h1 id="hero-h"><span class="l1">Every move cleared.</span> <span class="red">Every job proven.</span></h1>
+      <h1 id="hero-h"><span class="l1 grad">Every move cleared.</span> <span class="red">Every job proven.</span></h1>
       <p class="lead">Droppey Mind is the secure, safety-first control layer for warehouse floors. It clears every robot move before it happens and proves every job after, across people, forklifts and robots of any brand.</p>
       <div class="hero-ctas">{btn("/pilot/#apply", "Book a pilot call", "dark")}{btn("/droppey-mind/", "See how it works", "ghost")}</div>
       <p class="hero-note">Software first · Built in Poland · Now taking first pilot sites</p>
@@ -289,10 +291,10 @@ def home_en():
       <p>Robots, forklifts and people share the same aisles. Every robot brand runs its own system, and when something goes wrong, nobody can say exactly what happened.</p>
     </div>
     <div class="grid-4">
-      <div class="card problem rv"><div class="ic">{ICON["brands"]}</div><h3>Every brand, its own system</h3><p>Each robot maker ships its own software. None of them sees the whole floor.</p><div class="big">Per brand<small>One app for every maker</small></div></div>
-      <div class="card problem rv d1"><div class="ic">{ICON["aisle"]}</div><h3>One aisle, no referee</h3><p>Robots, forklifts and people cross paths with no single layer deciding who moves first.</p><div class="big">Same aisle<small>No one decides who goes first</small></div></div>
-      <div class="card problem rv d2"><div class="ic">{ICON["why"]}</div><h3>It stopped. Nobody knows why.</h3><p>Stops and near-misses get explained from memory, not from a record anyone can check.</p><div class="big">No record<small>Only memory and guesswork</small></div></div>
-      <div class="card problem rv d3"><div class="ic">{ICON["law"]}</div><h3>Proof is becoming law</h3><p>New EU machinery and cyber rules arrive from 2027 and ask sites to show how machines are kept safe and secure.</p><div class="big">2027<small>New EU rules begin to apply</small></div></div>
+      <div class="card problem rv"><div class="ic">{ICON["brands"]}</div><h3>Every brand, its own system</h3><p>Each robot maker ships its own software. None of them sees the whole floor.</p></div>
+      <div class="card problem rv d1"><div class="ic">{ICON["aisle"]}</div><h3>One aisle, no referee</h3><p>Robots, forklifts and people cross paths with no single layer deciding who moves first.</p></div>
+      <div class="card problem rv d2"><div class="ic">{ICON["why"]}</div><h3>It stopped. Nobody knows why.</h3><p>Stops and near-misses get explained from memory, not from a record anyone can check.</p></div>
+      <div class="card problem rv d3"><div class="ic">{ICON["law"]}</div><h3>Proof is becoming law</h3><p>New EU machinery and cyber rules arrive from 2027 and ask sites to show how machines are kept safe and secure.</p></div>
     </div>
     {connector_merge()}
     <div class="split">
@@ -363,7 +365,7 @@ def home_en():
 
 <section class="sec sec-white" aria-labelledby="pl-h">
   <div class="wrap">
-    <div class="intro rv"><div><span class="label">Pilot</span><h2 class="h-xl" id="pl-h" style="margin-top:20px">Prove it on one workflow. <span class="red">Then expand.</span></h2></div><p>No big-bang rollout. We start small, measure honestly, and grow only when the numbers say so.</p></div>
+    <div class="intro rv"><div><span class="label">Pilot</span><h2 class="h-xl" id="pl-h" style="margin-top:20px">One workflow first. <span class="red">Then expand.</span></h2></div><p>No big-bang rollout. We start small, measure honestly, and grow only when the numbers say so.</p></div>
     {connector_split().replace('M600 0C600 60 900 40 900 104','M600 0C600 60 900 40 900 104M600 0L600 104').replace('<circle cx="900"','<circle cx="600" cy="104" r="3.5"/><circle cx="900"')}
     <div class="grid-3 steps">
       <div class="card step rv"><span class="sn">Pick</span><h3>Pick one workflow.</h3><p>One repetitive movement on one site, like dock-to-zone transfers or station replenishment.</p></div>
@@ -408,7 +410,7 @@ def mind():
     body = nav("en", "/droppey-mind/") + f"""<main id="main">
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Droppey Mind</span></nav>
-  <h1>The referee and the black box <span class="red">for the warehouse floor.</span></h1>
+  <h1>The floor's referee. <span class="red">And its black box.</span></h1>
   <p class="lead">Droppey Mind clears every machine move before it happens and proves every job after. It works with people, forklifts and robots of any brand, whether you run a fleet today or are just starting.</p>
   <div class="hero-ctas">{btn("/pilot/#apply", "Book a pilot call", "dark")}{btn("#modes", "Two ways in", "ghost")}</div>
 </div></section>
@@ -601,7 +603,7 @@ def home_pl():
   <div class="wrap hero-inner">
     <div>
       <span class="label">Sędzia i czarna skrzynka dla hali</span>
-      <h1 id="hero-h"><span class="l1">Każdy ruch zatwierdzony.</span> <span class="red">Każde zadanie udowodnione.</span></h1>
+      <h1 id="hero-h"><span class="l1 grad">Każdy ruch zatwierdzony.</span> <span class="red">Każde zadanie udowodnione.</span></h1>
       <p class="lead">Droppey Mind to bezpieczna warstwa kontroli dla hal magazynowych. Zatwierdza każdy ruch robota, zanim się wydarzy, i zapisuje dowód po każdym zadaniu, dla ludzi, wózków widłowych i robotów dowolnej marki.</p>
       <div class="hero-ctas">{btn("#kontakt", "Umów rozmowę", "dark")}{btn("#mind", "Jak to działa", "ghost")}</div>
       <p class="hero-note">Najpierw oprogramowanie · Tworzone w Polsce · Szukamy pierwszych obiektów pilotażowych</p>
@@ -691,7 +693,7 @@ def seo_files():
     open(os.path.join(OUT, "CNAME"), "w").write("droppey.com\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({
-        "name": "Droppey", "short_name": "Droppey", "start_url": "/", "display": "browser", "background_color": "#F2F1EE", "theme_color": "#E60008",
+        "name": "Droppey", "short_name": "Droppey", "start_url": "/", "display": "browser", "background_color": "#060607", "theme_color": "#E60008",
         "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=2))
     open(os.path.join(OUT, "llms.txt"), "w").write(f"""# Droppey

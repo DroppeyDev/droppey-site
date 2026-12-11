@@ -7,6 +7,8 @@ RY = int(argv[1]) if len(argv) > 1 else 360
 SAMPLES = int(argv[2]) if len(argv) > 2 else 16
 OUT = argv[3] if len(argv) > 3 else "/home/claude/render/test.png"
 MODE = argv[4] if len(argv) > 4 else "hero"
+NIGHT = MODE.endswith("_night")
+MODE = MODE.replace("_night", "")
 HERE = "/home/claude/render/"
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -212,6 +214,8 @@ def pallet_stack(loc, rz, h=1.1):
 bpy.ops.mesh.primitive_plane_add(size=2400, location=(0, 0, 0))
 g = bpy.context.object
 gm = mat("ground", srgb("e4e1db"), 0.16 if MODE == "hero" else 0.38, coat=0.0)
+if NIGHT:
+    gm = mat("groundN", srgb("17181b") if MODE == "hero" else srgb("2b2c30"), 0.11 if MODE == "hero" else 0.3, coat=0.0)
 if MODE == "droplet":
     g.is_shadow_catcher = True
 g.data.materials.append(gm)
@@ -228,7 +232,7 @@ def lane(x0, y0, x1, y1, w, m, dash=None, z=0.002):
         box("dash", (dash, w, 0.002), (x0 + v.x * t, y0 + v.y * t, z), m, rot=(0, 0, ang))
 
 BY = 66.0
-white_paint = mat("paint", srgb("f7f6f3"), 0.4)
+white_paint = mat("paint", srgb("f7f6f3") if not NIGHT else srgb("6d6f75"), 0.4)
 if MODE == "hero":
   lane(-40, BY-10.5, 40, BY-10.5, 0.12, white_paint)
   lane(-40, -6.8, 40, -6.8, 0.12, white_paint)
@@ -400,6 +404,47 @@ sun.rotation_euler = (math.radians(52), 0, math.radians(-145)) if MODE != "topdo
 if MODE == "droplet":
     sun.rotation_euler = (math.radians(16), 0, math.radians(-120)); sun_d.angle = math.radians(10); sun_d.energy = 2.8
 
+
+def area(name, loc, target, size, power, color=(1, 1, 1), shape="SQUARE", size_y=None):
+    ld = bpy.data.lights.new(name, "AREA"); ld.energy = power; ld.size = size; ld.color = color
+    if size_y:
+        ld.shape = "RECTANGLE"; ld.size_y = size_y
+    o = bpy.data.objects.new(name, ld); sc.collection.objects.link(o); o.location = loc
+    o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    return o
+
+if NIGHT:
+    cr.elements[0].color = (*srgb("2a1a1d"), 1); cr.elements[0].position = 0.0
+    cr.elements[1].color = (*srgb("050609"), 1); cr.elements[1].position = 0.28
+    mul2.inputs[1].default_value = 0.10
+    mix.inputs[7].default_value = (*srgb("3a3c44"), 1)
+    bg.inputs["Strength"].default_value = 0.55 if MODE != "droplet" else 0.04
+    sun_d.energy = 0.25 if MODE == "hero" else 0.0
+    sun_d.color = srgb("b9c8ff")
+    M["interior"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.9
+    M["led"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 40
+    M["screen"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0
+    M["redglow"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 14
+    if MODE == "hero":
+        for o in bpy.data.objects:
+            if o.name.startswith("redline"):
+                o.data.materials[0] = M["redglow"]
+        for x in (-14.0, -9.0, -4.0, 1.0, 6.0, 11.0, 16.0, 21.0, 26.0, 31.0):
+            area("dock", (x, BY - 1.6, 4.9), (x, BY - 6, 0), 2.2, 900, srgb("ffe6c4"))
+        area("key", (1.0, -9.0, 10.0), (1.0, -4.5, 0.4), 14, 9000, srgb("f4f1ff"))
+        area("rimL", (-6.0, 2.0, 2.5), (-1.0, -5.0, 0.8), 4, 900, srgb("ff2a2a"))
+        area("rimR", (8.0, 2.0, 2.5), (3.0, -5.0, 0.8), 4, 900, srgb("ff2a2a"))
+        sc.view_settings.exposure = 0.35
+    elif MODE == "topdown":
+        for x in range(-9, 20, 6):
+            for y in range(-10, 12, 5):
+                area("bay", (x, y, 9.0), (x, y, 0), 3.0, 380, srgb("fff4e6"))
+    elif MODE == "droplet":
+        area("key", (3.2, -3.4, 3.2), (0, 0, 0.7), 2.6, 520, srgb("f6f4ff"))
+        area("top", (0.0, 0.0, 4.5), (0, 0, 0), 3.0, 260, srgb("ffffff"))
+        area("rim", (-2.6, 2.4, 1.6), (0, 0, 0.8), 1.8, 700, srgb("ff1f2a"))
+        area("rim2", (2.6, 2.6, 1.8), (0, 0, 0.9), 1.6, 300, srgb("ff3b44"))
+
 # ---------- camera ----------
 cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 if MODE == "hero":
@@ -444,7 +489,7 @@ try:
     sc.view_settings.look = "AgX - Medium High Contrast"
 except Exception as e:
     print("look err", e)
-sc.view_settings.exposure = 0.0
+sc.view_settings.exposure = 0.0 if not NIGHT else (0.35 if MODE == "hero" else 0.0)
 r.filepath = OUT
 bpy.ops.render.render(write_still=True)
 print("RENDERED", OUT)
