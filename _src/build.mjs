@@ -29,7 +29,7 @@ const exhibits={
  ],
  pl:[
  ['Przydział','Mind zleca MiR250 przewóz skompletowanej partii, a OTTO 100 odbiór zwrotów.'],
- ['Postój','OTTO 100 zajmuje przejazd. Mind wstrzymuje zlecenie uzupełnienia zapasów dla LD-250.'],
+ ['Postój','OTTO 100 wjeżdża na skrzyżowanie. Mind wstrzymuje zlecenie uzupełnienia zapasów dla LD-250.'],
  ['Przejazd','OTTO 100 opuszcza skrzyżowanie. Mind zezwala na realizację zlecenia LD-250.'],
  ['Odbiór','Stanowiska potwierdzają odbiór trzech ładunków. Mind zamyka zlecenia.']
  ]
@@ -56,7 +56,7 @@ for(const lang of ['en','pl']){
  const nav=['droppey-mind','industries','digital-shadow','about'];
  const foot=[[t('Platform','Platforma'),['droppey-mind','digital-shadow','fleet','doctrine']],[t('Operations','Operacje'),['industries','solutions','pilot','docs']],[t('Company','Firma'),['about','investors','careers','press-kit','contact']]];
  const header=slug=>`<a class="skip" href="#main">${t('Skip to content','Przejdź do treści')}</a>
- <header><div class="wrap bar">${brand}<nav id="mainnav" aria-label="${t('Main','Główna')}">${nav.map(s=>link(s,words[s],s===slug?'active':'')).join('')}${link('contact',words.contact,'mobile')}</nav>
+ <header><div class="wrap bar">${brand}<nav id="mainnav" aria-label="${t('Main','Główna')}">${nav.map(s=>link(s,words[s],s===slug?'active':'')).join('')}${link('pilot',words.pilot,'mobile')}${link('contact',words.contact,'mobile')}</nav>
  <div class="tools"><a class="lang" data-language href="${pl?'/'+(slug?slug+'/':''):'/pl/'+(slug?slug+'/':'')}" lang="${pl?'en':'pl'}" aria-label="${t('Polski','English')}">${t('PL','EN')}</a>${start}<button class="toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><i></i><i></i></button></div></div></header>`;
  const footer=`<footer><div class="wrap"><div class="cols"><div>${brand}<a href="mailto:info@droppey.com">info@droppey.com</a></div>
  ${foot.map(([name,items])=>`<div><b>${name}</b>${items.map(s=>link(s)).join('')}</div>`).join('')}</div>
@@ -70,7 +70,8 @@ for(const lang of ['en','pl']){
 
   const full=esc(title+' | Droppey');
   put(missing&&!pl?'404.html':path.slice(1)+'index.html',`<!doctype html>
-<html lang="${lang}"><head>
+<html lang="${lang}" translate="no"><head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${full}</title><meta name="description" content="${esc(desc)}">
 ${hidden?'<meta name="robots" content="noindex">':''}
@@ -78,7 +79,7 @@ ${hidden?'<meta name="robots" content="noindex">':''}
 <link rel="icon" href="/favicon.ico?v=7" sizes="any"><link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7"><link rel="manifest" href="/site.webmanifest?v=7">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Droppey"><meta property="og:title" content="${full}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${origin+path}"><meta property="og:image" content="${origin}/assets/img/overview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/syne-latin.woff2">
-<link rel="stylesheet" href="/assets/css/site.css?v=8"><script defer src="/assets/js/site.js?v=8"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=9"><script defer src="/assets/js/site.js?v=9"></script>
 </head><body>${header(missing?'':slug)}
 <main id="main">${body}${plain?'':end}</main>${footer}</body></html>\n`);
  }
@@ -99,8 +100,8 @@ ${hidden?'<meta name="robots" content="noindex">':''}
  [t('Retail','Handel detaliczny'),t('A customer arrives for a collection. Mind coordinates the trip from the stockroom and asks the service desk to confirm the order.','Klient przychodzi po zamówienie. Mind koordynuje transport z zaplecza i prosi obsługę punktu odbioru o potwierdzenie zamówienia.'),'retail']
  ];
  const guide=t('Explore Droppey Mind','Poznaj Droppey Mind');
- const example=t('A batch reaches packing at 09:13:46. Eleven seconds later, the receiving team scans the tote. Which timestamp actually closes the job?','Partia dociera do pakowania o 09:13:46. Jedenaście sekund później pracownik skanuje pojemnik. Kiedy zadanie jest naprawdę zakończone?');
- page('',t('Droppey Mind for physical operations','Droppey Mind w praktyce'),statement,show(headline,statement,btn(guide,url('droppey-mind'))+btn(t('See a pilot','Jak wygląda pilotaż'),url('pilot'),'minor'))+
+ const example=t('A batch reaches packing at 09:13:46. Eleven seconds later, the receiving team scans the tote. That scan closes the job.','Partia dociera do pakowania o 09:13:46. Jedenaście sekund później pracownik skanuje pojemnik. Dopiero ten skan zamyka zadanie.');
+ page('',t('Droppey Mind for physical operations','Droppey Mind w praktyce'),statement,show(headline,statement,btn(guide,url('droppey-mind'))+btn(t('How pilots work','Jak wygląda pilotaż'),url('pilot'),'minor'))+
  `<section class="band"><div class="wrap"><h2>${t('A handoff is more than an arrival.','Sam przyjazd nie wystarczy.')}</h2><div><p>${example}</p>${btn(words['docs/job-record'],url('docs/job-record'),'minor')}</div></div></section>`+
  `<section class="wrap applications" id="droplets"><h2>${t('Where we’re starting','Od czego zaczynamy')}</h2></section>`+sections(cases));
  const sources=`<div class="wrap sources">${t('Manufacturer references','Strony producentów')}${models.map(([model,href])=>`<a href="${href}">${model} ${out}</a>`).join('')}</div>`;
@@ -202,7 +203,7 @@ const aliases={
 for(const slug of ['autonomous-workforce-os','bundled-monthly-is-the-model','corridor-is-the-new-sidewalk','invisible-cost-hotel-corridor','one-brain-five-bodies','what-is-autonomous-workforce-os','why-wroclaw','wroclaw-doctrine'])aliases['blog/'+slug]='docs';
 for(const [slug,target] of Object.entries(aliases)){
  if(!urls.includes('/'+target+'/')) throw Error(target);
- put(slug+'/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Droppey</title><link rel="stylesheet" href="/assets/css/site.css?v=8"><link rel="canonical" href="${origin}/${target}/"><meta http-equiv="refresh" content="0;url=/${target}/"></head><body><a href="/${target}/">Droppey</a></body></html>`);
+ put(slug+'/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Droppey</title><link rel="stylesheet" href="/assets/css/site.css?v=9"><link rel="canonical" href="${origin}/${target}/"><meta http-equiv="refresh" content="0;url=/${target}/"></head><body><a href="/${target}/">Droppey</a></body></html>`);
 }
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>'<url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>\n');
 put('robots.txt','User-agent: *\nAllow: /\nDisallow: /_src/\nSitemap: '+origin+'/sitemap.xml\n');

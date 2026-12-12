@@ -40,7 +40,8 @@ h2{font-size:clamp(42px,4.6vw,100px)}
 p,.entries article>div{color:var(--soft);font-size:clamp(17px,1.38vw,32px);max-width:48ch;line-height:1.5;text-wrap:pretty}
 p a,.entries a,.prose a{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;overflow-wrap:anywhere}
 .cover{min-height:calc(100svh - var(--bar));display:grid;grid-template-columns:45fr 55fr;grid-template-rows:1fr auto;align-items:center;column-gap:1.4vw}
-.opener{padding-block:58px}.opener p{margin-top:30px;max-width:40ch}
+.opener{padding-block:58px;container-type:inline-size}
+.opener h1:lang(pl){font-size:min(14.35cqw,150px)}.opener p{margin-top:30px;max-width:40ch}
 .opener h1{font-size:clamp(62px,6.72vw,154px);line-height:.98;letter-spacing:-.056em}
 .scheme{padding:10px 0 34px;min-width:0}
 .blueprint{width:100%;max-height:68svh;overflow:visible}
@@ -111,6 +112,7 @@ footer a:hover:not(.brand){color:white}
 }
 @media(max-width:970px){
  nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:18px var(--margin) 36px;max-height:calc(100dvh - var(--bar));overflow:auto;border-bottom:1px solid #bbb}
+ .open nav .mobile{display:block}
  .open nav{display:grid;gap:0;animation:enter .35s}
  nav a{padding:15px 0;border-top:1px solid var(--faint);font-size:22px}
  .toggle{display:grid;justify-items:center;align-content:center;gap:6px;height:44px;width:40px}
@@ -155,7 +157,7 @@ footer a:hover:not(.brand){color:white}
  .opener .minor{display:none}
  .opener .primary{font-size:15px;gap:18px;padding:0 19px}
  .opener{padding-top:32px}.opener p{line-height:1.42}
- .opener h1{font-size:13.6vw}
+ .opener h1{font-size:min(15.8cqw,13.6vw)}
  .blueprint{max-height:none}.cols a{overflow-wrap:anywhere}form{grid-template-columns:minmax(0,1fr)}
  .sources{display:grid}.phases button{font-size:13px}
 }

@@ -22,7 +22,9 @@ for(const file of inventory){
     const path='/'+file.slice(0,-10),other=read('pl/'+file);
     assert(src.includes('data-language href="/pl'+path+'"'),file);
     assert(other.includes('data-language href="'+path+'"'),file);
-    assert(other.includes('<html lang="pl">'));
+    assert(other.includes('<html lang="pl" translate="no">'));
+    assert(other.includes('<meta name="google" content="notranslate">'));
+    for(const entry of ['pilot','contact'])assert(other.includes('class="mobile" href="/pl/'+entry+'/"'),file);
     const layout=html=>html.match(/<\/?[a-z0-9]+\b[^>]*>/gi).map(token=>token.split(/[ >]/)[0]);
     assert.deepEqual(layout(src),layout(other),file);pairs++;
   }
