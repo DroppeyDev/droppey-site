@@ -1,18 +1,15 @@
-/* Droppey — site styles. Brand: near-black, warm light, Droppey red. Syne / DM Sans / Space Mono. */
+/* Droppey — site styles. Brand: near-black, warm light, Droppey red. Syne. */
 @font-face{font-family:"Syne";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/syne-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Syne";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/syne-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(/assets/fonts/dmsans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(/assets/fonts/dmsans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/spacemono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{--red:#e8000d;--signal:#ff3038;--ink:#0a0a0a;--grey:#bcbec1;--wire:#ffffff29;--gutter:5.5vw;--bar:86px;--ease:cubic-bezier(.19,1,.22,1);scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure{margin:0}
-body{background:var(--ink);color:white;font:16px/1.5 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--ink);color:white;font:450 16px/1.5 "Syne",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:#e8000d;color:white}
 a{color:inherit;text-decoration:none}
 button,summary,select{cursor:pointer}
-button,input,textarea,select{font:inherit;color:inherit;background:none;border:0;padding:0}
+button,input,textarea,select,option,optgroup{font:inherit;color:inherit;background:none;border:0;padding:0}
 button:disabled{opacity:.42;cursor:default}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
 [hidden]{display:none!important}
@@ -26,7 +23,7 @@ h3{font-size:clamp(25px,2.4vw,47px);letter-spacing:-.045em}
 p,.rows article>div{color:var(--grey);font-size:clamp(17px,1.35vw,23px);line-height:1.55;max-width:49ch;letter-spacing:-.018em}
 p{margin-top:22px}
 p a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
-.eyebrow,small,figcaption,.plotlabel{font:400 11px/1.4 "Space Mono",monospace;text-transform:uppercase;letter-spacing:.13em}
+.eyebrow,small,figcaption,.plotlabel{font:650 11px/1.4 "Syne",Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em}
 .eyebrow{display:flex;align-items:center;gap:12px;color:inherit;margin-bottom:26px}
 .eyebrow:before{content:"";width:26px;height:2px;background:var(--signal)}
 header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#0006,transparent);transition:background .3s}
@@ -123,9 +120,14 @@ h2+.rows,.eyebrow+.rows{margin-top:58px}
 footer{padding-top:85px;background:#090909;border-top:1px solid var(--wire)}
 .footgrid{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:30px;padding-bottom:80px}
 .footgrid>div{display:flex;align-items:start;gap:12px;flex-direction:column}
-.footgrid b{font-weight:550;margin-bottom:12px}
-footer a:not(.brand),.footgrid p,.fine{font-size:14px;color:#acacb0}
-footer a:hover:not(.brand){color:white}
+.footgrid b{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:#aaaab1;margin-bottom:12px}
+footer a:not(.brand),.footgrid p,.fine{font-size:14px;color:#c7c7cb}
+footer a:not(.brand){transition:color .25s}
+footer a:hover:not(.brand){color:#ff484e}
+.foot-giant{display:block;width:100%;height:auto;margin:clamp(18px,3vw,60px) auto 0;opacity:.13;mask-image:linear-gradient(180deg,#000 25%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 25%,transparent 100%);transition:opacity .55s}
+.foot-giant:hover{opacity:.24}
+footer{padding-bottom:clamp(20px,2.4vw,48px)}
+@media(max-width:420px){.footgrid a:not(.brand){font-size:13px}}
 .fine{border-top:1px solid var(--wire);padding:30px 0;gap:25px;flex-wrap:wrap}
 .fine span{margin-right:auto}.fine svg{height:13px;width:13px;vertical-align:middle}
 @keyframes enter{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}
@@ -219,7 +221,7 @@ dialog h2{font-size:clamp(34px,4vw,52px);margin:10px 0 22px}
  .fine{gap:18px}.fine span{width:100%}.footgrid{grid-template-columns:1fr 1fr;row-gap:36px}
  .close .wrap{align-items:start;flex-direction:column}
  .intro{padding:150px 0 72px}
- .intro h1{font-size:clamp(38px,11vw,70px);overflow-wrap:anywhere}
+ .intro h1{font-size:clamp(32px,10.7vw,70px);overflow-wrap:anywhere}
  .intro p{max-width:100%}.intro:before{background:linear-gradient(0deg,#060606f7,#0606068f 63%,#06060665)}
  .intro.layout,.intro.warehouse,.intro.product{align-items:flex-end;min-height:75svh;padding-top:230px}
  .pin{display:flex}.story{justify-content:space-between;padding:94px 0 24px}
@@ -273,7 +275,7 @@ dialog h2{font-size:clamp(34px,4vw,52px);margin:10px 0 22px}
 .visual{transition:transform .65s var(--ease)}.arrows button,.btn{transition:translate .4s var(--ease),color .3s,background .3s,transform .4s}
 input:user-invalid{outline:2px solid #e8000d}
 .contexts button[aria-pressed=true]:hover{background:white;color:#101010}
-.slide h1,.slide h2{letter-spacing:-.059em;line-height:1}
+.slide h1,.slide h2{font-weight:525;letter-spacing:-.05em;line-height:1}
 .slide .line{display:block;color:white;overflow:hidden;padding:.08em 0 .14em;margin:-.08em 0 -.14em;white-space:nowrap;overflow:clip;overflow-clip-margin:.06em}
 .line strong{display:block;font-weight:inherit;animation:unfold .9s var(--ease) both}
 .line+.line strong{animation-delay:.09s}
@@ -296,9 +298,11 @@ input:user-invalid{outline:2px solid #e8000d}
 @keyframes float{to{transform:translateY(-9px)}}
 @media(min-width:741px) and (max-width:950px){.slide h1,.slide h2{font-size:7.5vw}.slide .actions{gap:12px}.slide p{font-size:17px}}
 @media(max-width:740px),(max-aspect-ratio:9/10){
- .slide h1,.slide h2{font-size:min(14.1vw,8svh)}
+ .slide h1,.slide h2{font-size:min(13.1vw,8svh)}
  .intro.mind{flex-direction:column;padding:130px 0 40px;gap:50px;background:radial-gradient(ellipse at 50% 75%,#440a0e,#08080a 65%)}
  .mind p{width:auto}.orbits{position:relative;right:auto;width:min(84vw,410px)}.node{padding:9px 17px}
  .intro.mind:before{mask-image:linear-gradient(transparent 35%,#000)}
 }
-@media(max-width:550px){.fine span{font-size:12px}.intro h1{letter-spacing:-.045em}}
+@media(max-width:550px){.fine span{font-size:12px}.intro h1{letter-spacing:-.045em;overflow-wrap:anywhere}}
+@media(max-width:420px){.footgrid a:not(.brand){overflow-wrap:anywhere}.intro h1{font-size:10.45vw}}
+@media(min-width:741px) and (max-width:950px){.intro h1{overflow-wrap:anywhere}}

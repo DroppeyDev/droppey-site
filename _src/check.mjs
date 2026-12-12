@@ -5,7 +5,7 @@ import {fileURLToPath} from "node:url";
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const read=path=>readFileSync(path,'utf8');
 const inventory=readdirSync('.',{recursive:true,withFileTypes:true}).filter(item=>item.isFile()).map(item=>(item.parentPath+'/'+item.name).replace(/^\.\//,'').replaceAll('\\','/')).filter(p=>!p.startsWith('.git/'));
-const allowed=/^(?:\.gitignore|\.nojekyll|CNAME|README\.md|robots\.txt|llms\.txt|sitemap\.xml|site\.webmanifest|apple-touch-icon\.png|icon-(maskable-)?(192|512)\.png|favicon\.(ico|svg)|(?:[a-z0-9-]+\/)*index\.html|404\.html|_src\/(build\.mjs|check\.mjs|legal\.json)|assets\/(job-record\.json|pilot-checklist\.csv|css\/site\.css|js\/(site|shadow)\.js|fonts\/(syne|dmsans|spacemono)-latin(-ext)?\.woff2|img\/(droppey\.svg|og\.jpg|(aerial|detail|runner)\.webp)))$/;
+const allowed=/^(?:\.gitignore|\.nojekyll|CNAME|README\.md|robots\.txt|llms\.txt|sitemap\.xml|site\.webmanifest|apple-touch-icon\.png|icon-(maskable-)?(192|512)\.png|favicon\.(ico|svg)|(?:[a-z0-9-]+\/)*index\.html|404\.html|_src\/(build\.mjs|check\.mjs|legal\.json)|assets\/(job-record\.json|pilot-checklist\.csv|css\/site\.css|js\/(site|shadow)\.js|fonts\/(syne|dmsans|spacemono)-latin(-ext)?\.woff2|img\/((droppey|wordmark)\.svg|og\.jpg|(aerial|detail|runner)\.webp)))$/;
 for(const f of inventory)assert(allowed.test(f),'Unexpected file in release. Remove local files before publishing.');
 assert.equal(read('CNAME').trim(),'droppey.com');
 let links=0;
@@ -26,6 +26,11 @@ for(const file of inventory){
   if(id)assert(read(target).includes('id="'+id+'"'),file+' → '+url);
   links++;
  }
+}
+for(const path of ['assets/css/site.css','assets/js/shadow.js','_src/build.mjs']){
+  const content=read(path);
+  assert(!/(?:DM Sans|Space Mono|dmsans|spacemono|monospace)/i.test(content),path);
+  assert(/syne/i.test(content),path);
 }
 const js=read('assets/js/site.js');
 const estimate=runInNewContext(js.slice(js.indexOf('function estimate'),js.indexOf('const roi='))+';estimate');

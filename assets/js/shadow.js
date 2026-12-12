@@ -92,11 +92,12 @@
   });
   pieces.sort((a,b)=>a[0]-b[0]).forEach(([,paint])=>paint());
   const [x,y]=project([runner,0,2.1]);
-  ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillStyle='#fff';
+  ctx.font='650 11px "Syne", sans-serif' ;ctx.textAlign='center';ctx.fillStyle='#fff';
   ctx.fillText(t<.32?'RUNNER 01':t<.58?'HOLD':t<.91?'RELEASED':'VERIFIED',x,y-9);
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
  function reset(){last=-1;schedule()}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',reset);
- reduce.addEventListener('change',reset);schedule();
+ reduce.addEventListener('change',reset);
+ document.fonts.ready.then(reset);schedule();
 })();

@@ -25,7 +25,7 @@ const header=pl=>`<a href="#main" class="skip">${pl?'Przejdź do treści':'Skip 
 <div class="tools"><a class="lang" href="${pl?'/':'/pl/'}" aria-label="${pl?'English':'Polski'}">${globe}${pl?'EN':'PL'}</a>${cta(pl?'Zgłoś obiekt':'Start a pilot',pl?'#pilot':'/pilot/','white')}<button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button></div></div></header>`;
 const footer=pl=>`<footer><div class="wrap"><div class="footgrid"><div>${logo}<p>${pl?'Koordynacja pracy. Technologia z Polski.':'Physical operations. Built in Poland.'}</p><a href="mailto:info@droppey.com">info@droppey.com</a></div>
 ${Object.entries(nav).map(([name,items])=>`<div><b>${name}</b>${links(items)}</div>`).join('')}</div>
-<div class="fine"><span>© 2026 Droppey · Product visuals are concepts</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/legal/cookies/">Cookies</a><a href="https://www.linkedin.com/company/droppeyhq">LinkedIn ${out}</a><a href="https://x.com/droppeyhq">X ${out}</a></div></div></footer>`;
+<div class="fine"><span>© 2026 Droppey · Product visuals are concepts</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/legal/cookies/">Cookies</a><a href="https://www.linkedin.com/company/droppeyhq">LinkedIn ${out}</a><a href="https://x.com/droppeyhq">X ${out}</a></div><img class="foot-giant" src="/assets/img/wordmark.svg" width="8608" height="680" loading="lazy" alt="" aria-hidden="true"></div></footer>`;
 const urls=[];
 const callout=`<section class="close"><div class="wrap"><div>${kicker('First pilots · Poland')}<h2>Which route would<br>you start with<span>?</span></h2></div>${cta('Discuss a pilot','/pilot/#apply')}</div></section>`;
 function page(slug,title,desc,body,options={}){
@@ -42,8 +42,8 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 ${home?`<link rel="alternate" hreflang="en" href="${origin}/"><link rel="alternate" hreflang="pl" href="${origin}/pl/"><link rel="alternate" hreflang="x-default" href="${origin}/"><link rel="preload" as="image" href="/assets/img/runner.webp">`:''}
 <meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Droppey"><meta property="og:title" content="${full}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${origin+path}"><meta property="og:image" content="${origin}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dmsans-latin.woff2">
-<link rel="stylesheet" href="/assets/css/site.css?v=5"><script src="/assets/js/site.js?v=5" defer></script>${body.includes('class="journey"')?'<script src="/assets/js/shadow.js?v=5" defer></script>':''}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/syne-latin.woff2">
+<link rel="stylesheet" href="/assets/css/site.css?v=6"><script src="/assets/js/site.js?v=5" defer></script>${body.includes('class="journey"')?'<script src="/assets/js/shadow.js?v=6" defer></script>':''}
 ${home?`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"Droppey",url:origin,logo:origin+"/icon-512.png",sameAs:["https://www.linkedin.com/company/droppeyhq","https://x.com/droppeyhq"]})}</script>`:''}
 </head><body class="${home?'home':'inner'}">${header(pl)}
 <main id="main">${body}${options.plain||pl||missing?'':callout}</main>
@@ -254,7 +254,7 @@ const aliases={
 for(const slug of ['autonomous-workforce-os','bundled-monthly-is-the-model','corridor-is-the-new-sidewalk','invisible-cost-hotel-corridor','one-brain-five-bodies','what-is-autonomous-workforce-os','why-wroclaw','wroclaw-doctrine'])aliases['blog/'+slug]='field-notes';
 for(const [slug,target] of Object.entries(aliases)){
  if(!urls.includes('/'+target+'/')) throw Error(target);
- put(slug+'/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Droppey</title><link rel="canonical" href="${origin}/${target}/"><meta http-equiv="refresh" content="0;url=/${target}/"></head><body><a href="/${target}/">Continue to Droppey</a></body></html>`);
+ put(slug+'/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Droppey</title><link rel="stylesheet" href="/assets/css/site.css?v=6"><link rel="canonical" href="${origin}/${target}/"><meta http-equiv="refresh" content="0;url=/${target}/"></head><body><a href="/${target}/">Continue to Droppey</a></body></html>`);
 }
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(path=>'<url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>\n');
 put('robots.txt','User-agent: *\nAllow: /\nDisallow: /_src/\nSitemap: '+origin+'/sitemap.xml\n');
