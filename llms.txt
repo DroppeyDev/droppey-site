@@ -1,10 +1,21 @@
 # Droppey
 
-> Droppey builds Droppey Mind, a secure, safety-first control layer for warehouse floors. It clears every robot move before it happens (permit) and keeps a tamper-evident record after every job (proof), across people, forklifts and robots of any brand. Made in Poland.
+> Software for physical operations in development in Poland. Visuals are concepts.
 
-- Product: https://droppey.com/droppey-mind/
-- Pilot programme (Poland, warehouses and large-format retail): https://droppey.com/pilot/
-- About: https://droppey.com/about/
-- Contact: ayodeji@droppey.com
-
-Status: in development, validated in simulation; now looking for first pilot sites. Droppey does not claim live customer deployments.
+- [Droppey Mind](https://droppey.com/droppey-mind/)
+- [Droplets](https://droppey.com/fleet/)
+- [Digital Shadow](https://droppey.com/digital-shadow/)
+- [Operating principles](https://droppey.com/doctrine/)
+- [Workflows](https://droppey.com/solutions/)
+- [Industries](https://droppey.com/industries/)
+- [For merchants](https://droppey.com/merchants/)
+- [Pilot programme](https://droppey.com/pilot/)
+- [Documentation](https://droppey.com/docs/)
+- [ROI calculator](https://droppey.com/roi-calculator/)
+- [Field notes](https://droppey.com/field-notes/)
+- [System status](https://droppey.com/status/)
+- [About us](https://droppey.com/about/)
+- [Careers](https://droppey.com/careers/)
+- [Investors](https://droppey.com/investors/)
+- [Press kit](https://droppey.com/press-kit/)
+- [Contact](https://droppey.com/contact/)

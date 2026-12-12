@@ -1,29 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://droppey.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://droppey.com/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://droppey.com/pl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://droppey.com/"/>
-    <image:image><image:loc>https://droppey.com/assets/img/hero-2560.jpg</image:loc></image:image>
-    <image:image><image:loc>https://droppey.com/assets/img/droplet-1400.png</image:loc></image:image>
-  </url>
-  <url><loc>https://droppey.com/pl/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://droppey.com/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://droppey.com/pl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://droppey.com/"/>
-    <image:image><image:loc>https://droppey.com/assets/img/hero-2560.jpg</image:loc></image:image>
-    <image:image><image:loc>https://droppey.com/assets/img/droplet-1400.png</image:loc></image:image>
-  </url>
-  <url><loc>https://droppey.com/droppey-mind/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority>
-  </url>
-  <url><loc>https://droppey.com/pilot/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority>
-  </url>
-  <url><loc>https://droppey.com/about/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority>
-  </url>
-  <url><loc>https://droppey.com/contact/</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority>
-  </url>
-  <url><loc>https://droppey.com/privacy/</loc><lastmod>2026-12-11</lastmod><priority>0.2</priority>
-  </url>
-  <url><loc>https://droppey.com/terms/</loc><lastmod>2026-12-11</lastmod><priority>0.2</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://droppey.com/</loc></url>
+<url><loc>https://droppey.com/pl/</loc></url>
+<url><loc>https://droppey.com/droppey-mind/</loc></url>
+<url><loc>https://droppey.com/fleet/</loc></url>
+<url><loc>https://droppey.com/digital-shadow/</loc></url>
+<url><loc>https://droppey.com/industries/</loc></url>
+<url><loc>https://droppey.com/solutions/</loc></url>
+<url><loc>https://droppey.com/merchants/</loc></url>
+<url><loc>https://droppey.com/pilot/</loc></url>
+<url><loc>https://droppey.com/contact/</loc></url>
+<url><loc>https://droppey.com/docs/</loc></url>
+<url><loc>https://droppey.com/docs/pilot/</loc></url>
+<url><loc>https://droppey.com/docs/job-record/</loc></url>
+<url><loc>https://droppey.com/docs/integration/</loc></url>
+<url><loc>https://droppey.com/doctrine/</loc></url>
+<url><loc>https://droppey.com/about/</loc></url>
+<url><loc>https://droppey.com/careers/</loc></url>
+<url><loc>https://droppey.com/investors/</loc></url>
+<url><loc>https://droppey.com/press-kit/</loc></url>
+<url><loc>https://droppey.com/status/</loc></url>
+<url><loc>https://droppey.com/field-notes/</loc></url>
+<url><loc>https://droppey.com/field-notes/why-a-robot-waits/</loc></url>
+<url><loc>https://droppey.com/field-notes/arrival-is-not-receipt/</loc></url>
+<url><loc>https://droppey.com/field-notes/preview-on-the-smell-of-the-city/</loc></url>
+<url><loc>https://droppey.com/roi-calculator/</loc></url>
+<url><loc>https://droppey.com/terms/</loc></url>
+<url><loc>https://droppey.com/privacy/</loc></url>
+<url><loc>https://droppey.com/legal/cookies/</loc></url>
 </urlset>

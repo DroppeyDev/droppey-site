@@ -1,0 +1,9 @@
+Area,Question,Your notes
+Route,What are the origin and destination?,
+Volume,How many trips per shift including peaks?,
+Load,What are the typical and maximum dimensions and weights?,
+Time,What are the median and slowest trip times including waiting?,
+Traffic,Which crossings doors and narrow points need review?,
+Systems,Which event starts the job and which confirms receipt?,
+Ownership,Who handles exceptions and can pause a trial?,
+Success,What result justifies expanding the pilot?,
