@@ -15,12 +15,12 @@
   const p=clamp(-r.top/Math.max(1,r.height-height));
   if(p===last)return;
   last=p;
-  const step=p<.32?0:p<.7?1:2;
+  const step=p<.32?0:p<.58?1:p<.91?2:3;
   if(step!==phase){
    phase=step;beats.forEach((b,i)=>b.hidden=i!==step);
   }
   progress.style.transform='scaleX('+(p*.95+.05)+')';
-  const t=reduce.matches?[0,.48,1][step]:p;
+  const t=reduce.matches?[0,.42,.76,1][step]:p;
   const phone=matchMedia('(max-width:740px),(max-aspect-ratio:9/10)').matches&&height>620;
   const dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){
@@ -28,7 +28,7 @@
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
   const a=.39+.46*smooth(t),sin=Math.sin(a),cos=Math.cos(a);
-  const scale=(phone?Math.min(width/17,height/36):Math.min(width/30,height/19))*(1+.11*Math.sin(t*Math.PI));
+  const scale=(phone?Math.min(width/18.5,height/36):Math.min(width/30,height/19))*(1+.11*Math.sin(t*Math.PI));
   const tilt=.54+.17*Math.sin(Math.PI*t),cx=width*(phone?.5:.709),cy=height*(phone?.435:.562);
   const project=([x,y,z=0])=>[cx+scale*(x*cos-y*sin),cy+scale*((y*cos+x*sin)*tilt-z*.85)];
   function path(vertices,stroke,fill,line=1){

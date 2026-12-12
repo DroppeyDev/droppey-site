@@ -25,9 +25,9 @@ const header=pl=>`<a href="#main" class="skip">${pl?'Przejdź do treści':'Skip 
 <div class="tools"><a class="lang" href="${pl?'/':'/pl/'}" aria-label="${pl?'English':'Polski'}">${globe}${pl?'EN':'PL'}</a>${cta(pl?'Zgłoś obiekt':'Start a pilot',pl?'#pilot':'/pilot/','white')}<button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button></div></div></header>`;
 const footer=pl=>`<footer><div class="wrap"><div class="footgrid"><div>${logo}<p>${pl?'Koordynacja pracy. Technologia z Polski.':'Physical operations. Built in Poland.'}</p><a href="mailto:info@droppey.com">info@droppey.com</a></div>
 ${Object.entries(nav).map(([name,items])=>`<div><b>${name}</b>${links(items)}</div>`).join('')}</div>
-<div class="fine"><span>© 2026 Droppey</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/legal/cookies/">Cookies</a><a href="https://www.linkedin.com/company/droppeyhq">LinkedIn ${out}</a><a href="https://x.com/droppeyhq">X ${out}</a></div></div></footer>`;
+<div class="fine"><span>© 2026 Droppey · Product visuals are concepts</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/legal/cookies/">Cookies</a><a href="https://www.linkedin.com/company/droppeyhq">LinkedIn ${out}</a><a href="https://x.com/droppeyhq">X ${out}</a></div></div></footer>`;
 const urls=[];
-const callout=`<section class="close"><div class="wrap"><div>${kicker('Warehouse pilots · Poland')}<h2>Which route would<br>you start with<span>?</span></h2></div>${cta('Discuss a pilot','/pilot/#apply')}</div></section>`;
+const callout=`<section class="close"><div class="wrap"><div>${kicker('First pilots · Poland')}<h2>Which route would<br>you start with<span>?</span></h2></div>${cta('Discuss a pilot','/pilot/#apply')}</div></section>`;
 function page(slug,title,desc,body,options={}){
  const home=slug===''||slug==='pl',pl=slug==='pl',missing=slug==='404';
  const path=slug?'/'+slug+'/':'/';
@@ -43,7 +43,7 @@ ${home?`<link rel="alternate" hreflang="en" href="${origin}/"><link rel="alterna
 <meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Droppey"><meta property="og:title" content="${full}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${origin+path}"><meta property="og:image" content="${origin}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/dmsans-latin.woff2">
-<link rel="stylesheet" href="/assets/css/site.css?v=4"><script src="/assets/js/site.js?v=4" defer></script>${body.includes('class="journey"')?'<script src="/assets/js/shadow.js?v=4" defer></script>':''}
+<link rel="stylesheet" href="/assets/css/site.css?v=5"><script src="/assets/js/site.js?v=5" defer></script>${body.includes('class="journey"')?'<script src="/assets/js/shadow.js?v=5" defer></script>':''}
 ${home?`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"Droppey",url:origin,logo:origin+"/icon-512.png",sameAs:["https://www.linkedin.com/company/droppeyhq","https://x.com/droppeyhq"]})}</script>`:''}
 </head><body class="${home?'home':'inner'}">${header(pl)}
 <main id="main">${body}${options.plain||pl||missing?'':callout}</main>
@@ -75,7 +75,7 @@ function hero(pl=false){
  return `<section class="hero" aria-label="${pl?'Platforma':'Products'}" data-slide="0">
  <div class="scenes" aria-hidden="true"><img src="/assets/img/runner.webp" fetchpriority="high" alt="">${pl?'':'<img loading="lazy" src="/assets/img/detail.webp" alt=""><img loading="lazy" src="/assets/img/aerial.webp" alt="">'}</div>
  <div class="wrap stage"><div aria-live="polite">${deck.map(([name,title,copy,link,path],i)=>`<div class="slide" ${i?'hidden':''}>${kicker(pl?'Droppey Mind':['Physical operations platform','Mobile robots','Workflow simulation'][i])}
- <${i?'h2':'h1'}>${title}<span>.</span></${i?'h2':'h1'}><p>${copy}</p><div class="actions">${cta(link,path)}${pl?'':watch}</div></div>`).join('')}</div></div>
+ <${i?'h2':'h1'}>${title.split('<br>').map((line,n)=>'<span class="line"><strong>'+line+(n?'<span>.</span>':'')+'</strong></span>').join('')}</${i?'h2':'h1'}><p>${copy}</p><div class="actions">${cta(link,path)}${pl?'':watch}</div></div>`).join('')}</div></div>
  <div class="wrap rail">${pl?kicker('Wizualizacja koncepcyjna'):`<div class="chapters">${slides.map(([name],i)=>`<button data-index="${i}" aria-pressed="${!i}"><small>0${i+1}</small>${name}</button>`).join('')}</div>
  <div class="arrows"><button aria-label="Previous product" data-dir="-1">${arrow}</button><button aria-label="Next product" data-dir="1">${arrow}</button></div>`}</div></section>`;
 }
@@ -94,7 +94,7 @@ const examples=[
  ['Healthcare','Move sealed linen to a ward store.','Check the approved route and receiving team.','Assign an authorised porter or cart.','Confirm receipt with the supply team.'],
  ['Airports','Restock a gate service point.','Check zone permissions and gate schedule.','Coordinate a supply run with ground staff.','Record the gate team’s acknowledgement.']
 ];
-const examplesSection=`<section class="pad examples"><div class="wrap">${kicker('Droppey Mind / Applications')}<h2>One platform.<br>Different places to work<span>.</span></h2>
+const examplesSection=`<section class="pad examples"><div class="wrap">${kicker('Droppey Mind / Applications')}<h2>One platform.<br>Many environments<span>.</span></h2>
 <p>Our first pilots focus on warehouses in Poland. Choose a setting to see how the same process could work elsewhere.</p>
 <div class="contexts">${examples.map(([name],i)=>`<button aria-pressed="${!i}" data-context="${i}">${name}</button>`).join('')}</div>
 <div aria-live="polite">${examples.map(([name,...texts],i)=>`<div class="example" ${i?'hidden':''}>${texts.map((text,j)=>`<div><small>0${j+1} / ${['Request','Rules','Assignment','Proof'][j]}</small><h3>${text}</h3></div>`).join('')}</div>`).join('')}</div></div></section>`;
@@ -103,6 +103,7 @@ const workflows=[
  ['Line replenishment','A workstation calls for parts. A replenishment run waits until the delivery bay is free.','replenishment'],
  ['Returns to inspection','A tote moves to the correct inspection station. A missing scan keeps the job open for review.','returns']
 ];
+const pulseDiagram=`<div class="orbits" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="nucleus"><img width="66" height="48" src="/assets/img/droppey.svg" alt=""></div><div class="node people">People</div><div class="node robots">Robots</div><div class="node systems">Systems</div></div>`;
 const mind=[
  ['See the floor','Map the stations, shared aisles and changes of shift. Connect a pick completion event to a specific pickup and destination.','see'],
  ['Check the route','Before releasing a job, Mind checks access rules, occupancy and whether the destination can receive the load. A busy crossing puts the job on hold.','permit'],
@@ -114,14 +115,14 @@ const journey=`<section class="journey" aria-label="Digital Shadow walkthrough">
 <div class="wrap story"><div>${kicker('Digital Shadow / Simulation')}
 <h2>Follow a <br>single tote<span>.</span></h2></div>
 <div class="glass"><div class="track"><i></i></div>
-${[['01 / Pick A','Batch ready','A picker releases tote 42. Runner takes it to the edge of a shared aisle.'],['02 / Crossing','Route on hold','A forklift has priority at the crossing. Mind holds the transfer until the aisle clears.'],['03 / Pack 03','Receipt verified','The packing team scans the tote. Its job record now includes the wait, route and handoff.']].map(([n,t,p],i)=>`<div class="beat" ${i?'hidden':''}><small>${n}</small><h3>${t}</h3><p>${p}</p></div>`).join('')}
+${[['01 / Pick A','Batch ready','A picker releases tote 42. Runner takes it to the edge of a shared aisle.'],['02 / Crossing','Route on hold','A forklift has priority at the crossing. Mind holds the transfer until the aisle clears.'],['03 / Route clear','Back in motion','The crossing is clear. Runner continues to Pack 03. The job stays open until the team confirms receipt.'],['04 / Pack 03','Receipt verified','The packing team scans the tote. Its job record now includes the wait, route and handoff.']].map(([n,t,p],i)=>`<div class="beat" ${i?'hidden':''}><small>${n}</small><h3>${t}</h3><p>${p}</p></div>`).join('')}
 ${cta('Explore Digital Shadow','/digital-shadow/','text')}</div></div>
 <div class="plotlabel">TRANSFER 018 &nbsp; / &nbsp; TOTE 42</div></div></section>`;
 page('','Droppey Mind for physical operations' ,'Coordinate people, robots and software across physical operations. Explore Droppey Mind and our first warehouse pilot programme in Poland.',
  hero()+examplesSection+section(`<div class="split"><div>${kicker('Warehouse example / Droppey Mind')}<h2>When should a robot wait<span>?</span></h2><p>A picker finishes a batch just as a forklift enters the shared aisle. Droppey Mind holds the job, shows the operator why and checks the crossing again before releasing the robot.</p>${cta('How Mind works','/droppey-mind/','text')}</div>
  <button class="visual floor" data-demo aria-label="Open simulated warehouse transfer"><img src="/assets/img/aerial.webp" loading="lazy" alt="Warehouse layout viewed from above"><span>${play} Run simulation</span></button></div>`,'light')+
  `<section class="pad" id="droplets"><div class="wrap split reverse"><figure class="visual robot"><img loading="lazy" src="/assets/img/detail.webp" alt="Detail of the Runner chassis and red light strip"><figcaption>Droplet Runner &nbsp;/&nbsp; Concept</figcaption></figure>
- <div>${kicker('Hardware / Droplets')}<h2>Built for the repeat trips<span>.</span></h2><p>Every trip to packing takes a picker away from the next order. The Droplet Runner is designed to carry completed batches while the picker stays in the aisle.</p>${cta('Meet the Droplets','/fleet/','text')}</div></div></section>`+
+ <div>${kicker('Hardware / Droplets')}<h2>Built for the repeat trips<span>.</span></h2><p>A trip to packing takes a picker away from the next order. The Droplet Runner is designed to carry completed batches while the picker stays in the aisle.</p>${cta('Meet the Droplets','/fleet/','text')}</div></div></section>`+
  journey+section(kicker('First pilots / Warehouse workflows')+'<h2>Where do we start<span>?</span></h2>'+rows(workflows)+cta('Browse industries','/industries/','text'),'light')+
  section('<div class="split top"><div>'+kicker('FAQ')+'<h2>Before a pilot<span>.</span></h2></div>'+faqs+'</div>'),{demo:true});
 page('pl','Koordynacja pracy','Droppey Mind koordynuje pracę ludzi, robotów i systemów. Zgłoś obiekt w Polsce do programu pilotażowego.',hero(true)+
@@ -131,7 +132,7 @@ page('pl','Koordynacja pracy','Droppey Mind koordynuje pracę ludzi, robotów i 
  ['Potwierdzenie','Skan przy stanowisku pakowania potwierdza odbiór. Zespół może sprawdzić czas i przebieg realizacji zlecenia.']
  ]),'light')+section('<div id="pilot">'+kicker('Program pilotażowy')+'<h2>Zacznijmy od jednej trasy.</h2><p>Szukamy pierwszych obiektów w Polsce do płatnego pilotażu. Opisz, co przewozisz, skąd i dokąd oraz ile razy dziennie. Produkt jest w fazie rozwoju.</p>'+cta('Napisz do nas','mailto:ayodeji@droppey.com?subject=Pilota%C5%BC%20Droppey')+'</div>'));
 page('droppey-mind','Droppey Mind','See how Droppey Mind turns operational requests into permission checks, assignments and verified outcomes.',
- intro('Platform / Software','Droppey Mind','Tell Mind what needs to happen. It checks site rules, coordinates the people and machines involved, and looks for evidence that the work is done.',start+watch,'layout')+
+ intro('Platform / Software','Droppey Mind','Tell Mind what needs to happen. It checks site rules, coordinates the people and machines involved, and looks for evidence that the work is done.',start+watch,'mind').replace('</section>',pulseDiagram+'</section>')+
  examplesSection+section(kicker('Warehouse example / One job, step by step')+rows(mind),'light')+
  section('<div class="split top"><div>'+kicker('Integration')+'<h2>Keep your existing fleet.</h2></div><div><p>We start with a compatibility review of your warehouse system, fleet manager and site rules. The robot retains its onboard controls. Mind coordinates the work between systems.</p>'+cta('Read the integration guide','/docs/integration/','text')+'</div></div>'),{demo:true});
 page('fleet','Droplets','Meet the Droplet Runner concept and explore how managed robots could support indoor transport.',
@@ -140,10 +141,10 @@ page('fleet','Droplets','Meet the Droplet Runner concept and explore how managed
  ['Load at picking','A picker matches a tote to an open job and confirms that the load is ready.'],
  ['Cross the floor','Runner requests the route through Mind. The operator can see why a trip is moving or waiting.'],
  ['Receive at packing','The packing team verifies the tote. A mismatch stays open for someone to resolve.']
- ]),'light')+section(kicker('Pilot scope')+'<h2>Will it fit?</h2><p>Bring the dimensions and weight of a typical load, the narrowest point on the route and the handoff height. Hardware fit and availability are confirmed during discovery. Images show a design concept.</p>'+cta('Download the site checklist','/docs/pilot/','text')));
+ ]),'light')+section(kicker('Pilot scope')+'<h2>Will it fit?</h2><p>Bring the dimensions and weight of a typical load, the narrowest point on the route and the handoff height. Hardware fit and availability are confirmed during discovery. Images show a design concept.</p>'+cta('View the site checklist','/docs/pilot/','text')));
 page('digital-shadow','Digital Shadow','Model a warehouse route and compare operating scenarios before a physical trial.',
  intro('Platform / Simulation','Digital Shadow','Recreate one route, its traffic and its handoffs. Compare the current process with a proposed robot run before changing the floor.',watch,'layout')+
- journey+section(kicker('Simulation guide')+rows([
+ journey.replace('/digital-shadow/','/docs/job-record/').replace('Explore Digital Shadow','View the job record')+section(kicker('Simulation guide')+rows([
  ['Record a baseline','Sample actual trips on a typical shift. Include empty returns, time spent waiting and exceptions.'],
  ['Replay the same demand','Use the same job arrivals in both scenarios. Vary one condition, such as a busy crossing or an unavailable packing station.'],
  ['Review the difference','Compare completed transfers, time away from picking and the slowest handoffs. Bring unresolved assumptions to a controlled site trial.']
