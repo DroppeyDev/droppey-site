@@ -1,21 +1,25 @@
-# Droppey
+# Droppey Mind
 
-> Software for physical operations in development in Poland. Visuals are concepts.
+Physical work coordination for warehouses and retail. The fleet diagram is a simulation.
 
-- [Droppey Mind](https://droppey.com/droppey-mind/)
-- [Droplets](https://droppey.com/fleet/)
-- [Digital Shadow](https://droppey.com/digital-shadow/)
-- [Operating principles](https://droppey.com/doctrine/)
-- [Workflows](https://droppey.com/solutions/)
-- [Industries](https://droppey.com/industries/)
-- [For merchants](https://droppey.com/merchants/)
-- [Pilot programme](https://droppey.com/pilot/)
-- [Documentation](https://droppey.com/docs/)
-- [ROI calculator](https://droppey.com/roi-calculator/)
-- [Field notes](https://droppey.com/field-notes/)
-- [System status](https://droppey.com/status/)
-- [About us](https://droppey.com/about/)
-- [Careers](https://droppey.com/careers/)
-- [Investors](https://droppey.com/investors/)
-- [Press kit](https://droppey.com/press-kit/)
-- [Contact](https://droppey.com/contact/)
+https://droppey.com/
+https://droppey.com/droppey-mind/
+https://droppey.com/industries/
+https://droppey.com/solutions/
+https://droppey.com/fleet/
+https://droppey.com/digital-shadow/
+https://droppey.com/pilot/
+https://droppey.com/contact/
+https://droppey.com/docs/
+https://droppey.com/docs/pilot/
+https://droppey.com/docs/integration/
+https://droppey.com/docs/job-record/
+https://droppey.com/doctrine/
+https://droppey.com/about/
+https://droppey.com/careers/
+https://droppey.com/investors/
+https://droppey.com/status/
+https://droppey.com/press-kit/
+https://droppey.com/privacy/
+https://droppey.com/terms/
+https://droppey.com/legal/cookies/

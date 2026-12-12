@@ -1,14 +1,13 @@
 import {readFileSync,readdirSync,existsSync} from "node:fs";
 import assert from "node:assert/strict";
-import {runInNewContext} from "node:vm";
 import {fileURLToPath} from "node:url";
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const read=path=>readFileSync(path,'utf8');
 const inventory=readdirSync('.',{recursive:true,withFileTypes:true}).filter(item=>item.isFile()).map(item=>(item.parentPath+'/'+item.name).replace(/^\.\//,'').replaceAll('\\','/')).filter(p=>!p.startsWith('.git/'));
-const allowed=/^(?:\.gitignore|\.nojekyll|CNAME|README\.md|robots\.txt|llms\.txt|sitemap\.xml|site\.webmanifest|apple-touch-icon\.png|icon-(maskable-)?(192|512)\.png|favicon\.(ico|svg)|(?:[a-z0-9-]+\/)*index\.html|404\.html|_src\/(build\.mjs|check\.mjs|legal\.json)|assets\/(job-record\.json|pilot-checklist\.csv|css\/site\.css|js\/(site|shadow)\.js|fonts\/(syne|dmsans|spacemono)-latin(-ext)?\.woff2|img\/((droppey|wordmark)\.svg|og\.jpg|(aerial|detail|runner)\.webp)))$/;
-for(const f of inventory)assert(allowed.test(f),'Unexpected file in release. Remove local files before publishing.');
+const allowed=/^(?:\.gitignore|\.nojekyll|CNAME|README\.md|robots\.txt|llms\.txt|sitemap\.xml|site\.webmanifest|apple-touch-icon\.png|icon-(maskable-)?(192|512)\.png|favicon\.(ico|svg)|(?:[a-z0-9-]+\/)*index\.html|404\.html|_src\/(build\.mjs|schematic\.mjs|check\.mjs|legal\.json)|assets\/(job-record(-pl)?\.json|pilot-checklist(-pl)?\.csv|css\/site\.css|js\/site\.js|fonts\/syne-latin(-ext)?\.woff2|img\/(wordmark\.svg|overview\.png)))$/;
+for(const f of inventory)assert(allowed.test(f),'Unexpected release file '+f);
 assert.equal(read('CNAME').trim(),'droppey.com');
-let links=0;
+let links=0,pairs=0;
 for(const file of inventory){
  if(!/\.(html|css|js|json|xml|txt|svg|csv|webmanifest)$/.test(file))continue;
  const src=read(file);
@@ -17,6 +16,21 @@ for(const file of inventory){
   assert.equal((src.match(/<h1>/g)||[]).length,1,file);
   const ids=[...src.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,file);
   assert(src.includes('<meta name="description"'),file);
+  assert(!/field notes|roi calculator|merchants|manufacturing|hospitality|healthcare|airports|\.webp|scaleX\(-1\)|DROPPƎY/i.test(src),file);
+  assert(src.includes('>DROPPEY</span>'),file);
+  if(!file.startsWith('pl/')&&file!=='404.html'){
+    const path='/'+file.slice(0,-10),other=read('pl/'+file);
+    assert(src.includes('data-language href="/pl'+path+'"'),file);
+    assert(other.includes('data-language href="'+path+'"'),file);
+    assert(other.includes('<html lang="pl">'));
+    const layout=html=>html.match(/<\/?[a-z0-9]+\b[^>]*>/gi).map(token=>token.split(/[ >]/)[0]);
+    assert.deepEqual(layout(src),layout(other),file);pairs++;
+  }
+  if(src.includes('class="scheme"')){
+    for(const name of ['MiR250','LD-250','OTTO 100'])assert(src.includes(name));
+    assert.equal((src.match(/data-index=/g)||[]).length,4);
+  }
+  if(!file.includes('delivery/'))assert(!src.includes('/delivery/'));
  }
  for(const [,url] of src.matchAll(/(?:href="|src="|url\(['"]?)([\/#][^"') ]*)/g)){
   const [part,id]=url.split('#');
@@ -27,15 +41,7 @@ for(const file of inventory){
   links++;
  }
 }
-for(const path of ['assets/css/site.css','assets/js/shadow.js','_src/build.mjs']){
-  const content=read(path);
-  assert(!/(?:DM Sans|Space Mono|dmsans|spacemono|monospace)/i.test(content),path);
-  assert(/syne/i.test(content),path);
-}
-const js=read('assets/js/site.js');
-const estimate=runInNewContext(js.slice(js.indexOf('function estimate'),js.indexOf('const roi='))+';estimate');
-const base=estimate(100,22,6,50,48,4000);
-assert.deepEqual([base.hours,base.gross,base.net,base.roi],[110,5280,1280,32]);
-assert.equal(estimate(0,22,6,50,48,4000).roi,-100);
+assert(!/merchants|roi-calculator|field-notes|delivery/.test(read('sitemap.xml')));
+assert(!/DM Sans|Space Mono|monospace|dmsans|spacemono/i.test(read('assets/css/site.css')));
 for(const page of read('sitemap.xml').matchAll(/<loc>https:\/\/droppey.com\/([^<]*)<\/loc>/g))assert(existsSync(page[1]+'index.html'));
-console.log('Passed',inventory.length,'files and',links,'local links and references. Calculator tests passed.');
+console.log('Passed',inventory.length,'files,',pairs,'language pairs and',links,'local links.');
