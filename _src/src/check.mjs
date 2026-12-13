@@ -51,7 +51,8 @@ for (const file of files) {
       } else ref(value);
     }
   }
-  if (/\.(css|html)$/i.test(file)) {
+  // Source CSS is concatenated into assets/ before its relative URLs resolve.
+  if (!file.startsWith('_src/') && /\.(css|html)$/i.test(file)) {
     for (const [,url] of body.matchAll(/url\(\s*['"]?([^'"()\s]+)['"]?\s*\)/gi)) ref(url);
   }
   if (file.endsWith('.json')) parse(body);
