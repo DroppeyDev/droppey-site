@@ -115,7 +115,7 @@ body,button,input,select,option,textarea,code,pre,svg text,input::placeholder,te
 @media(max-width:760px){
  .hero-title p{font-size:clamp(15px,3.7vw,18px);max-width:none;line-height:1.36}
  .hero .deck-in{top:50%}
- .plate-0 picture{top:55.5%;width:min(196vw,84svh)}
+ .plate-0 picture{top:56%;width:min(231vw,88svh);transform:translate(-77.5%,-50%)}
  .plate-0 img{width:100%;height:auto}
  .hero-shade{background:linear-gradient(#07040475,transparent 12%,transparent 39%,#0b0303 51%,#0a0a0a)}
  .hero:lang(pl) .deck-in{top:48%}

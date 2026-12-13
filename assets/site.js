@@ -36,7 +36,7 @@
 
  if(hero){
    const photos=all('.plate'), copy=all('.hero-title'), dots=all('[data-index]'), label=one('.frame-id b');
-   const captions=document.documentElement.lang==='pl'?['Droplet Cargo','Skrzyżowanie','Pack 03']:['Droplet Cargo','Shared crossing','Pack 03'];
+   const captions=document.documentElement.lang==='pl'?['Droplet Cargo · 150 kg','Skrzyżowanie','Pack 03']:['Droplet Cargo · 150 kg','Shared crossing','Pack 03'];
    let scene=0,start=null;
    function show(i){
      scene=(i+photos.length)%photos.length;
@@ -162,6 +162,7 @@
      await window.loadDroppeyFilm();
      if(!dialog.open)return;
      if(!controller)controller=window.DroppeyFilm(host);
+     controller.payload(Number(one('[data-size][aria-pressed=true]')?.dataset.size||150));
      if(controller.currentTime>=controller.duration)controller.seek(0);
      run(true);
    }catch{fallback()}
@@ -248,7 +249,10 @@
    try{
      await window.loadDroppeyFilm();
      const robot=window.DroppeyFilm(host);
+     const setSize=el=>robot.payload(Number(el.dataset.size));
+     setSize($('[data-size][aria-pressed=true]'));
      robot.inspect('whole');
+     $$('[data-size]').forEach(el=>el.addEventListener('click',()=>setSize(el)));
      room.classList.add('ready');
      $('.orbit-bar',room).hidden=false;
      const parts=$$('[data-part]',room);

@@ -10,17 +10,24 @@ function hull(x, low, high, rear, front) {
     corners.push(new T.Vector3(dx,y,z));
   return corners;
 }
-const deckHull = hull(.417,0,.313,-.873,.879);
-const mastHull = hull(.233,.68,.983,.638,.777);
-const screenHull = hull(.21,1.058,1.302,.659,.766);
-const views = {
-  whole: {points:[...deckHull,...mastHull,...screenHull], focus:[0,.59,0],pitch:11,fill:.825,limit:180},
-  screen:{points:screenHull, focus:[0,1.176,.712],pitch:8,fill:.73,limit:66},
-  deck:  {points:deckHull, focus:[0,.22,0],pitch:31,fill:.86,limit:180},
-  front: {points:hull(.419,.034,.318,.75,.883),focus:[0,.17,.82],pitch:7,fill:.79,limit:62}
-};
+// Concept geometry. The compact platform is taller, and the two larger
+// payloads share a longer, lower chassis. The display stays at working height.
+function proportions(payload){
+  const [x,y,z]=payload===150?[.51,1.1,.35]:[.675,.78,.56];
+  const nose=.862*z, shaft=nose-.087, offset=shaft-.718;
+  const deckHull = hull(.417*x,0,.313*y,-.873*z,.879*z);
+  const mastHull = hull(.233,.68,.983,.638+offset,.777+offset);
+  const screenHull = hull(.21,1.058,1.302,.659+offset,.766+offset);
+  const views={
+    whole: {points:[...deckHull,...mastHull,...screenHull],focus:[0,.59,0],pitch:9,fill:.81,limit:180},
+    screen:{points:screenHull,focus:[0,1.176,.712+offset],pitch:8,fill:.73,limit:66},
+    deck:{points:[...deckHull,...hull(.105,.31*y,.43*y,shaft-.08,shaft+.08)],focus:[0,.22*y,0],pitch:32,fill:.8,limit:180},
+    front:{points:hull(.419*x,.034*y,.318*y,.75*z,.883*z),focus:[0,.17*y,.82*z],pitch:7,fill:.76,limit:62}
+  };
+  return {x,y,z,nose,shaft,offset,views};
+}
 const wrapAngle = n => T.MathUtils.euclideanModulo(n+180,360)-180;
-function inspectionPose(name,angle,aspect) {
+function inspectionPose(name,angle,aspect,views) {
   const {points,focus,pitch,fill}=views[name];
   const yaw=T.MathUtils.degToRad(angle);
   const tilt=T.MathUtils.degToRad(pitch);
@@ -122,6 +129,7 @@ const wallShader=shared+`
   }`;
 const groundShader=shared+`
  uniform sampler2D refl;
+ uniform vec2 bodyScale;
  void main(){
    vec2 u=gl_FragCoord.xy/size,p=vP.xz;
    vec2 q=p*vec2(18.,24.);
@@ -134,13 +142,14 @@ const groundShader=shared+`
      float ang=float(i)*2.39;
      ref+=texture2D(refl,uv+vec2(cos(ang),sin(ang))*.0045*vec2(.58,1.8)).rgb*.125;
    }
-   vec2 corner=max(abs(p)-vec2(.3,.75),0.);
+   vec2 scaled=p/bodyScale;
+   vec2 corner=max(abs(scaled)-vec2(.3,.75),0.);
    float dd=length(corner);
    float sh=smoothstep(.068,.21,dd)*(.21+.79*smoothstep(.07,.55,dd));
    float rRed=g((p.x-.9+.14*p.y)*2.)*g((p.y+.27)*.62);
    float lWhite=g((p.x+.53+p.y*.23)*2.8)*g((p.y-.85)*.94);
    vec3 col=vec3(.066,.055,.057)+.42*ref+(vec3(.51,.008,.019)*rRed*power+vec3(.163,.132,.133)*lWhite)*(.19+wood*1.8);
-   float led=(g((abs(p.x)-.375)*14.)*.41+g((abs(p.x)-.375)*5.)*.18)*g((p.y-1.)*3.)*power;
+   float led=(g((abs(scaled.x)-.375)*14.)*.41+g((abs(scaled.x)-.375)*5.)*.18)*g((scaled.y-1.)*3.)*power;
    col+=vec3(1.,.91,.88)*led*wood;
    col*=mix(.12,1.,sh)*(.68+.56*wood+.12*wx);
    float fade=1.-smoothstep(1.7,5.,length(p));
@@ -153,7 +162,11 @@ window.DroppeyFilm=function(host){
  host.append(canvas);
  const scene=new T.Scene(),group=new T.Group(),camera=new T.PerspectiveCamera(26,16/9,.025,90);
  const reflection=new T.WebGLRenderTarget(640,360);
- const vars={t:{value:0},sweep:{value:0},power:{value:1},size:{value:new T.Vector2()}};
+ const deck=new T.Group(),upright=new T.Group();
+ group.add(deck,upright);
+ let section=deck;
+ let dims=proportions(150),views=dims.views;
+ const vars={bodyScale:{value:new T.Vector2()},t:{value:0},sweep:{value:0},power:{value:1},size:{value:new T.Vector2()}};
  const materials=new Set(),geometries=new Set();
  function shade(k=1,shine=1,light=[0,0,0],screen=0){
   return new T.ShaderMaterial({vertexShader,fragmentShader:metalShader,
@@ -161,7 +174,7 @@ window.DroppeyFilm=function(host){
  }
  const paint=shade(.9,.85),alloy=shade(1.28,1.12),lightAlloy=shade(2.2,1.35),rubber=shade(.37,.16),coal=shade(.35,.52),steel=shade(.92,1.34),glass=shade(.17,.21,[0,0,0],1),lens=shade(.32,.44,[.0,.019,.04]);
  const silver=shade(1.6,.6,[.58,.57,.53]),red=shade(.35,.35,[.93,.01,.024]), led=shade(0,0,[1.15,1.14,1.12]);
- function put(geo,mat,x=0,y=0,z=0,parent=group){
+ function put(geo,mat,x=0,y=0,z=0,parent=section){
    const m=new T.Mesh(geo,mat);
    m.position.set(x,y,z);parent.add(m);materials.add(mat);geometries.add(geo);
    return m;
@@ -200,7 +213,7 @@ window.DroppeyFilm=function(host){
  foot(.803,.0025,1.713,.306,.11,.00075,rubber);
  foot(.79,.002,1.701,.307,.106,.0006,alloy);
  foot(.706,.002,1.587,.308,.085,.0005,paint,-.006);
- function flare(x,y,z,w,h,color,amount=1,parent=group){
+ function flare(x,y,z,w,h,color,amount=1,parent=section){
    const mat=new T.ShaderMaterial({
      transparent:true,blending:T.AdditiveBlending,depthWrite:false,
      uniforms:{...vars,fl:{value:new T.Vector3(...color)},level:{value:amount}},
@@ -262,6 +275,7 @@ window.DroppeyFilm=function(host){
    flare(s*.24,.252,.876,.43,.075,[.71,.003,.008],.47);
    const redSide=flare(s*.415,.252,.07,2.4,.046,[.88,.006,.02],.64);
    redSide.rotation.y=s*Math.PI/2;
+   section=upright;
    // Narrow extrusion, handle cutouts and accessory hardware.
    const grip=[[.076,.705],[.135,.705],[.172,.705]];
    for(let j=1;j<=9;j++){
@@ -282,12 +296,15 @@ window.DroppeyFilm=function(host){
      cyl(s*.103,.001+y,z,.008,.002,alloy,'x',18);
      cyl(s*.1045,.001+y,z,.005,.002,rubber,'x',6);
    }
+   section=deck;
  }
- foot(.209,.007,.16,.312,.04,.002,coal,.718);
- foot(.192,.72,.141,.672,.035,.0055,alloy,.718);
+ section=upright;
+ const collar=foot(.209,.007,.16,.312,.04,.002,coal,.718);
+ const post=foot(.192,.72,.141,.672,.035,.0055,alloy,.718);
  foot(.19,.012,.134,1.027,.035,.003,steel,.716);
  cyl(0,1.045,.716,.058,.039,coal,'y',48);
  cyl(0,1.06,.716,.062,.015,steel,'y',48);
+ section=deck;
  // Front stereo camera, range sensor and inlaid badge.
  box(0,.202,.861,.151,.056,.008,.004,rubber);
  box(0,.202,.865,.147,.052,.003,.0015,coal);
@@ -308,12 +325,13 @@ window.DroppeyFilm=function(host){
  put(new T.ExtrudeGeometry(badge,{depth:.0008,bevelEnabled:true,bevelThickness:.0001,bevelSize:.0001}),silver,0,.118,.8624);
  cyl(.019,.104,.863,.0038,.001,silver,'z');
  // Circular inset indicator and the front panel display.
+ section=upright;
  const halo = (r,d=0.003)=>new T.TorusGeometry(r,d,14,72);
  cyl(0,.622,.789,.045,.009,steel,'z',56);
  cyl(0,.622,.794,.038,.004,coal,'z',56);
  put(halo(.034,.0035),led,0,.622,.797);
  flare(0,.622,.799,.15,.15,whiteLight,.35);
- const head=new T.Group();head.position.set(0,1.179,.712);head.rotation.x=-.19;group.add(head);
+ const head=new T.Group();head.position.set(0,1.179,.712);head.rotation.x=-.19;upright.add(head);
  function panel(w,h,r,d,z,mat){
    const g=new T.ExtrudeGeometry(rounded(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:.00012,bevelSize:.0001,curveSegments:18});
    put(g,mat,0,0,z,head);
@@ -334,6 +352,7 @@ window.DroppeyFilm=function(host){
      cyl(side*.041,y,-.036,.0045,.0017,steel,'z',16,head);
      cyl(side*.041,y,-.0371,.0027,.001,rubber,'z',6,head);
    }
+   section=deck;
    for(const y of [.097,.197]){
      cyl(side*.291,y,-.862,.008,.002,steel,'z',18);
      cyl(side*.291,y,-.8633,.005,.001,rubber,'z',6);
@@ -354,10 +373,11 @@ window.DroppeyFilm=function(host){
  const eyes=[];
  for(const s of [-1,1]){
    eyes.push(put(halo(.038,.0023),led,s*.082,0,.024,head));
-   smilePart([[-.013,.061],[0,.065],[.013,.061]].map(([x,y])=>[x+s*.082,y]),.0024);
+   put(new T.SphereGeometry(.005,16,12),led,s*.082,.063,.0245,head);
+   put(new T.SphereGeometry(.008,16,12),led,s*.082+.022,.025,.0245,head);
    flare(s*.082,0,.029,.151,.146,whiteLight,.13,head);
  }
- smilePart([[-.022,-.032],[-.015,-.042],[0,-.045],[.015,-.042],[.022,-.032]],.0033);
+ smilePart([[-.018,-.032],[-.012,-.039],[0,-.042],[.012,-.039],[.018,-.032]],.0026);
  const wall=put(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
    uniforms:vars,vertexShader:'void main(){gl_Position=vec4(position.xy,.99999,1.);}',fragmentShader:wallShader,
    depthTest:false,depthWrite:false}),0,0,0,scene);
@@ -367,6 +387,17 @@ window.DroppeyFilm=function(host){
     transparent:true,depthWrite:false
  }),0,0,0,scene);
  floor.rotation.x=-Math.PI*.5;floor.renderOrder=-1;
+ function applySize(kg){
+   dims=proportions(kg);views=dims.views;
+   deck.scale.set(dims.x,dims.y,dims.z);
+   vars.bodyScale.value.set(dims.x,dims.z);
+   upright.position.z=dims.offset;
+   collar.position.y=.312*dims.y-.0015;
+   const lower=.31*dims.y;
+   post.scale.z=(1.03-lower)/.72;
+   post.position.y=lower+.004;
+ }
+ applySize(150);
  scene.add(group);
  R.setClearColor(0x000000,1);
  let seconds=0,last=0,frame=0,playing=false,disposed=false,offset=0,origin;
@@ -400,12 +431,19 @@ window.DroppeyFilm=function(host){
      yaw=1.03-.59*u;dist=3.82+.66*u;lookX=.043+.084*u;
      lookY=.62-.029*u;lookZ=.22+.012*u;height=1.035-.46*u;zoom=24.2;
    }
+   if(t<4.32){
+     lookX*=dims.x;lookZ*=dims.z;lookY*=dims.y;
+     dist*=.79;
+   }else if(t<6.55)lookZ+=dims.offset;
+   else{
+     dist*=.89;lookX*=dims.x;lookZ*=dims.z;
+   }
    yaw+=offset;
    if(camera.aspect<1.6)dist*=1.6/camera.aspect;
    return {yaw,dist,lookX,lookY,lookZ,height,zoom};
  }
  function inspectionView(now){
-   const target=inspectionPose(inspecting.part,inspecting.angle,camera.aspect);
+   const target=inspectionPose(inspecting.part,inspecting.angle,camera.aspect,views);
    if(!transition)return target;
    const u=T.MathUtils.clamp((now-transition.start)/800,0,1);
    if(u>=1 || motionPreference?.matches){transition=null;return target;}
@@ -511,6 +549,7 @@ window.DroppeyFilm=function(host){
  return {
    play(){if(!playing && !disposed){leaveInspection();if(seconds>=10)seconds=0;last=performance.now();playing=true;frame=requestAnimationFrame(tick)}},
    pause,inspect,
+   payload(kg){if(disposed||![150,300,500].includes(kg))return;applySize(kg);if(inspecting)inspect({part:inspecting.part,angle:inspecting.angle});else render()},
    get angle(){return inspecting?.angle??T.MathUtils.radToDeg(pose?.yaw??0)},
    get part(){return inspecting?.part??null},
    seek(x){if(disposed)return;leaveInspection();seconds=T.MathUtils.clamp(Number(x)||0,0,10);last=performance.now();render()},

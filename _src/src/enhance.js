@@ -70,7 +70,10 @@
    try{
      await window.loadDroppeyFilm();
      const robot=window.DroppeyFilm(host);
+     const setSize=el=>robot.payload(Number(el.dataset.size));
+     setSize($('[data-size][aria-pressed=true]'));
      robot.inspect('whole');
+     $$('[data-size]').forEach(el=>el.addEventListener('click',()=>setSize(el)));
      room.classList.add('ready');
      $('.orbit-bar',room).hidden=false;
      const parts=$$('[data-part]',room);

@@ -28,14 +28,16 @@ function tick(elapsed){
   for(const fn of tasks)fn(now);
 }
 const source=readFileSync(new URL('reveal.js',import.meta.url),'utf8').replace(/^import .+$/gm,'');
-runInNewContext(source+'\nwindow.test={views,inspectionPose};',context);
-const {views,inspectionPose}=window.test;
+runInNewContext(source+'\nwindow.test={proportions,inspectionPose};',context);
+const {proportions,inspectionPose}=window.test;
 const camera=new THREE.PerspectiveCamera(24,1,.025,90);
 let checks=0;
-for (const [part,view] of Object.entries(views)) {
+for (const size of [150,300,500]) {
+ const {views}=proportions(size);
+ for (const [part,view] of Object.entries(views)) {
   for(const aspect of [1,1.1,4/3,1.5,16/9,1.9]){
     for(let angle=-view.limit;angle<=view.limit;angle+=2){
-      const {lookX,lookY,lookZ,dist,height,zoom,yaw}=inspectionPose(part,angle,aspect);
+      const {lookX,lookY,lookZ,dist,height,zoom,yaw}=inspectionPose(part,angle,aspect,views);
       camera.fov=zoom;camera.aspect=aspect;
       camera.position.set(lookX+dist*Math.sin(yaw),lookY+height,lookZ+dist*Math.cos(yaw));
       camera.lookAt(lookX,lookY,lookZ);camera.updateProjectionMatrix();camera.updateMatrixWorld();
@@ -46,6 +48,7 @@ for (const [part,view] of Object.entries(views)) {
       checks++;
     }
   }
+}
 }
 const film=window.DroppeyFilm(host);
 film.inspect('whole');assert.equal(film.part,'whole');assert.equal(film.angle,30);
@@ -68,5 +71,6 @@ film.play();tick(1000);assert.equal(film.currentTime,7);
 film.pause();tick(1000);assert.equal(film.currentTime,7);
 film.play();tick(3100);assert.equal(film.currentTime,10);assert.equal(ended,1);
 film.inspect('deck');film.play();tick(450);assert.equal(film.currentTime,.45);
+film.payload(300);film.payload(500);film.payload(150);
 film.destroy();assert.ok(removed);assert.equal(queue.size,0);
 console.log(checks+' view fits and interactive playback checks passed.');
