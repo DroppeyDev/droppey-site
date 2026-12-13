@@ -36,7 +36,7 @@ const tri='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fi
 const eyebrow=t=>`<div class="kicker">${t}</div>`;
 const link=(url,txt,cls='textlink',arrow=diagonal)=>`<a class="${cls}" href="${url}"><span>${txt}</span>${arrow}</a>`;
 const slides=['studio','crossing','receipt'];
-const img=(a,name,alt,eager=false)=>`<picture><source media="(max-width: 760px)" srcset="${a}visuals/${name}-sm.webp"><img decoding="async" width="1672" height="941" src="${a}visuals/${name}.webp" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'}></picture>`;
+const img=(a,name,alt,eager=false)=>`<picture><source media="(max-width: 760px)" srcset="${a}visuals/${name}-sm.webp${name==='studio'?'?v=2':''}"><img decoding="async" width="1672" height="941" src="${a}visuals/${name}.webp${name==='studio'?'?v=2':''}" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'}></picture>`;
 const lightboxButton=(c,short=false)=>`<button class="film-btn js-only" data-film><span class="roundplay">${tri}</span><span>${short?c.filmShort:c.film}</span></button>`;
 function header({c,pl,page,top,base,a}){
  const alt = top+(pl?'':'pl/')+(page && page!=='404'?page+'/':'')+'index.html';
@@ -56,7 +56,7 @@ function hero({c,base,a,pl}){
  <div class="hero-art">${slides.map((s,i)=>`<div class="plate plate-${i} ${i===0?'active':''}" aria-hidden="${i>0}">${img(a,s,c.chapters[i][5],!i)}</div>`).join('')}<div class="lighting"></div></div>
  <div class="hero-shade"></div>
  <div class="hero-deck shell"><div class="deck-in">
- <div class="scene-text" aria-live="polite">${c.chapters.map(([label,x,y,p],i)=>`<div class="hero-title" ${i?'hidden':''}>${eyebrow(i?label:(pl?'Droppey Mind · Sterowanie robotami':'Droppey Mind · Robot orchestration'))}<${i?'h2':'h1'}><span>${x}</span> <span>${y}</span></${i?'h2':'h1'}><p>${p}</p></div>`).join('')}</div>
+ <div class="scene-text" aria-live="polite">${c.chapters.map(([label,x,y,p],i)=>`<div class="hero-title" ${i?'hidden':''}>${eyebrow(label)}<${i?'h2':'h1'}><span>${x}</span> <span>${y}</span></${i?'h2':'h1'}><p>${p}</p></div>`).join('')}</div>
  <div class="duo">${link('#fleet',pl?'Zobacz floty':'See mixed fleets','btn primary',down)}${lightboxButton(c,true)}<noscript><a href="#see-it">${c.try}</a></noscript></div>
  </div></div>
  <button class="spot js-only" data-film aria-hidden="true" tabindex="-1" aria-label="${c.filmShort}"><span>${tri}<b>3D</b></span></button>
@@ -159,7 +159,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${missing?baseURL:canonicalURL}"><meta property="og:image" content="https://droppey.com/assets/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${a}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${a}icon-180.png"><link rel="manifest" href="${top}site.webmanifest">
 <link rel="preload" href="${a}fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-${pl?`<link rel="preload" href="${a}fonts/syne-latin-ext.woff2" as="font" type="font/woff2" crossorigin>`:''}<link rel="stylesheet" href="${a}fonts/fonts.css"><link rel="stylesheet" href="${a}site.css"><link rel="stylesheet" href="${a}${part}.css">
+${pl?`<link rel="preload" href="${a}fonts/syne-latin-ext.woff2" as="font" type="font/woff2" crossorigin>`:''}<link rel="stylesheet" href="${a}fonts/fonts.css"><link rel="stylesheet" href="${a}site.css?v=2"><link rel="stylesheet" href="${a}${part}.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script defer src="${a}site.js"></script>${entry?'':`<script defer src="${a}${part}.js"></script>`}
 </head><body data-page="${page||'home'}">${header(ctx)}<main id="main">${body}</main>${footer(ctx)}${!entry&&idx<=1?filmPlayer(ctx):''}</body></html>`);

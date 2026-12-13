@@ -114,8 +114,8 @@ body,button,input,select,option,textarea,code,pre,svg text,input::placeholder,te
 @media(min-width:761px) and (max-width:960px){.hero-title p{font-size:15px;max-width:42vw}.duo{gap:12px}.duo .primary{padding:0 12px;gap:10px}}
 @media(max-width:760px){
  .hero-title p{font-size:clamp(15px,3.7vw,18px);max-width:none;line-height:1.36}
- .hero .deck-in{top:49%}
- .plate-0 picture{top:52%;width:min(222%,94svh)}
+ .hero .deck-in{top:50%}
+ .plate-0 picture{top:55.5%;width:min(196vw,84svh)}
  .plate-0 img{width:100%;height:auto}
  .hero-shade{background:linear-gradient(#07040475,transparent 12%,transparent 39%,#0b0303 51%,#0a0a0a)}
  .hero:lang(pl) .deck-in{top:48%}

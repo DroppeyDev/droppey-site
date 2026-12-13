@@ -2,7 +2,7 @@
 export const content = {
  en: {
   nav:['Droppey Mind','Pilot','About','Contact','Privacy','Terms'], lang:'Language', navtitle:'Navigation', skip:'Skip to content', menu:'Menu', close:'Close', book:'Book a pilot call', view:'Explore Droppey Mind', try:'Run simulation',
-  titles:['Secure warehouse robot orchestration with Droppey Mind','Droppey Mind for warehouses','Plan a warehouse pilot','About us','Contact us','Privacy policy','Terms of use','Page not found'],
+  titles:['Droppey Mind for secure warehouse control','Droppey Mind for warehouses','Plan a warehouse pilot','About us','Contact us','Privacy policy','Terms of use','Page not found'],
   metas:[
    'Droppey Mind is the secure, safety-first control layer for warehouse floors. Control robots of any brand and verify every handoff.',
    'Explore movement permits, secure orchestration and signed job records in a simulated warehouse transfer with Droppey Mind.',
@@ -11,7 +11,7 @@ export const content = {
    'Contact Droppey about a warehouse route, a robot fleet or a pilot in Poland.',
    'How Droppey handles enquiries and personal data on this website.', 'Terms for using this website and viewing our concept demonstrations.', 'Return to the Droppey homepage.'],
   chapters:[
-   ['Droppey Mind','Every move cleared.','Every job <em>proven.</em>','Droppey Mind is the secure, safety-first control layer for warehouse floors. It clears every robot move before it happens and proves every job after, across people, forklifts and robots of any brand.','Droplet Cargo','A black transport robot with a red stripe, a flat deck and a mast with two handles.'],
+   ['Droppey Mind','Every move cleared.','Every job <em>proven.</em>','Droppey Mind is the secure, safety-first control layer for warehouse floors. It clears each robot move before it starts and records proof of every handoff across people, forklifts and robots of any brand.','Droplet Cargo','A black transport robot with a red stripe, a flat deck and a mast with two handles.'],
    ['Orchestration','Two requests.','One <em>crossing.</em>','Mind checks site rules and other moves before clearing a route. People always have right of way.','Shared crossing','A forklift and a loaded robot approach a warehouse crossing.'],
    ['Proof of receipt','The last move','is a <em>scan.</em>','The robot has arrived. The job stays open until the receiving team confirms the handoff.','Pack 03','A gloved hand scans the barcode on a tote.']
   ],
