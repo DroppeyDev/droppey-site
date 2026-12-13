@@ -12,3 +12,20 @@ node_modules/
 private/
 secrets/
 *.log
+
+# Keep local credentials and generated files out of commits.
+.envrc
+*.jks
+*.keystore
+*.kdbx
+*.ovpn
+*.tfstate
+*.tfstate.*
+id_rsa
+id_ed25519
+credentials.json
+client_secret*.json
+*.secrets.json
+.aws/
+.ssh/
+.vercel/

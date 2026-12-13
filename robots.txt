@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /_src/
 Sitemap: https://droppey.com/sitemap.xml

@@ -1,17 +1,19 @@
 # Droppey
+The bilingual website runs on GitHub Pages from the root of main at https://droppey.com.
 
-The public site at https://droppey.com uses GitHub Pages from the root of main.
-
-Run from a clean checkout with Node 22 or later. No package install or credentials are needed.
+## Build and check
+Use Node 22 or later. These commands do not install dependencies.
 
     node _src/build.mjs
-    node --check assets/js/site.js
     node _src/check.mjs
+    node _src/sim/test-state.mjs
 
-Edit shared templates and bilingual copy in _src/build.mjs, terms and privacy in _src/legal.json, and the fleet diagram in _src/schematic.mjs. Commit regenerated pages with source changes. The checker validates both languages, internal references, the domain, diagram controls and an allowlist of public files.
+Open index.html locally or serve the project root. Commit the regenerated files with the source. Keep assets/ in the working tree. It supplies the images, logo, local Syne fonts, prebuilt WebGL bundle, checklists and example records.
 
-The model names identify illustrative examples. The animation uses scripted transitions. It does not communicate with devices. The delivery concept is public by direct URL and omitted from navigation and the sitemap.
+## Editing
+- Edit the main templates and text in _src/src/. Fleet and display interactions have dedicated modules there. Styles are combined in build.mjs.
+- Edit the simulation in _src/sim/, references in _src/standards/, supporting and legal pages in _src/sub/, and the additional bilingual pages in _src/library/.
+- Edit the 3D model in _src/film/reveal.js. From that directory run npm ci, node verify.mjs and node bundle.mjs. Then run both build and check again from the root.
+- The simulations are illustrative. Model images link to PUDU and KEENON, whose product names and images remain theirs. Verify new integrations separately.
+- The contact and pilot forms use a separate HTTPS endpoint. When it cannot accept submissions, visitors can copy the contact address. Provider keys are server-side only. No configuration secrets belong in Git, the static build or browser storage.
 
-Keep credentials, environment files, private records and server code outside the repository. Review staged changes before pushing. If a credential is ever committed, revoke and replace it immediately.
-
-The site uses self-hosted Syne. Enquiry forms prepare drafts in the browser. Visitors choose whether to send them from their mail apps.

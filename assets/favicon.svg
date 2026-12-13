@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><linearGradient id="red" x1="13%" y1="8%" x2="90%" y2="95%"><stop stop-color="#ce000d"/><stop offset=".54" stop-color="#77070c"/><stop offset="1" stop-color="#220508"/></linearGradient></defs>
+<circle fill="url(#red)" cx="64" cy="64" r="64"/>
+<path fill="white" fill-rule="evenodd" d="M27.5 43H73Q102.5 43 102.5 63.5T73 84H27.5ZM43.5 55.8V71.2H73Q86 71.2 86 63.5T73 55.8Z"/>
+</svg>

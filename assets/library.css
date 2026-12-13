@@ -1,0 +1,135 @@
+/* Secondary pages share the main site's type, colours and navigation height. */
+.library {
+  --space:clamp(60px,7.5vw,154px);
+  padding-top:calc(var(--bar) + var(--space));
+  color:var(--white);
+  background:var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.library .wrap {
+  width:calc(100% - 2 * var(--gutter));
+  margin-inline:auto;
+  max-width:2020px;
+}
+.library :is(.intro,.prose) {
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:5vw;
+  align-items:start;
+  padding-bottom:var(--space);
+}
+.library .prose { min-height:47svh }
+.library h1 {
+  font:700 min(6.25vw,139px)/1 var(--head);
+  letter-spacing:-.065em;
+  overflow-wrap:anywhere;
+}
+.library h1::before {
+  content:"";
+  display:block;
+  width:clamp(36px,3vw,65px);
+  height:3px;
+  background:var(--red);
+  margin-bottom:clamp(20px,2.3vw,48px);
+}
+.library :is(.intro,.prose) p {
+  padding-top:clamp(23px,2.6vw,54px);
+  max-width:39ch;
+  color:#dbd8d4;
+  font:400 clamp(19px,1.65vw,33px)/1.4 var(--sans);
+  letter-spacing:-.035em;
+}
+.library .primary {
+  display:inline-flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  min-height:52px;
+  padding:14px 22px;
+  border-radius:8px;
+  color:#fff;
+  background:#df0711;
+  font:550 clamp(15px,1.05vw,19px)/1.2 var(--sans);
+  transition:color .25s,background-color .25s;
+}
+.library .intro .primary { margin-top:clamp(24px,2.5vw,47px) }
+.library .primary svg { transition:transform .4s var(--ease) }
+.library .entries article {
+  position:relative;
+  padding-block:clamp(28px,3.4vw,68px);
+  display:grid;
+  gap:3vw;
+  grid-template-columns:6% minmax(0,1fr) 38.78%;
+  align-items:baseline;
+  border-top:1px solid var(--line);
+}
+.library .entries span {
+  color:#ff464d;
+  font:400 clamp(13px,1vw,20px)/1.4 var(--mono);
+  letter-spacing:.07em;
+}
+.library .entries h2 {
+  font-size:clamp(27px,2.55vw,54px);
+  line-height:1.12;
+  letter-spacing:-.048em;
+  font-variant-numeric:tabular-nums;
+}
+.library .entries article > div {
+  font-size:clamp(16px,1.3vw,24px);
+  color:#bdbab7;
+  max-width:47ch;
+  text-wrap:pretty;
+}
+.library .entries h2 a::before { content:""; position:absolute; inset:0 }
+.library .entries h2 a::after {
+  display:inline-block;
+  content:"";
+  width:.59em;
+  height:.59em;
+  margin-left:.5em;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M3 21 21 3M4 3h17v17'/%3E%3C/svg%3E");
+  transition:transform .35s var(--ease);
+}
+.library .entries a { transition:color .25s }
+.library .entries a[download] {
+  display:inline-block;
+  color:var(--white);
+  padding-block:.42em;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.3em;
+}
+.library .end {
+  margin-top:clamp(28px,4vw,74px);
+  padding-block:var(--space);
+  background:#151515;
+}
+.library .end .wrap {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+}
+.library .end h2 { max-width:14em; font-size:clamp(40px,4.55vw,96px) }
+.library .end .primary { flex-shrink:0 }
+@media (hover:hover) {
+  .library .primary:hover { color:var(--ink); background:var(--white) }
+  .library .primary:hover svg,.library .entries h2 a:hover::after { transform:translate(3px,-3px) }
+  .library .entries a:hover { color:#ff464d }
+}
+@media (max-width:900px) {
+  .library :is(.intro,.prose) { grid-template-columns:1fr; gap:28px }
+  .library :is(.intro,.prose) p { padding-top:0; max-width:45ch }
+  .library h1 { font-size:min(10.6vw,80px) }
+  .library .entries article { grid-template-columns:6% minmax(0,1fr) 43% }
+  .library .end .wrap { align-items:flex-start; flex-direction:column; gap:26px }
+}
+@media (max-width:640px) {
+  .library .entries article { grid-template-columns:28px minmax(0,1fr); gap:12px 3vw }
+  .library .entries article > div { grid-column:2 }
+  .library .end h2 { font-size:clamp(32px,8.5vw,46px) }
+  .library .primary { padding:12px 16px; gap:14px; min-height:48px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .library .primary,.library .primary svg,.library .entries a,.library .entries h2 a::after { transition:none }
+}
