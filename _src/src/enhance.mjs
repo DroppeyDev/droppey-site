@@ -1,18 +1,18 @@
 // The three views share a single example from the transfer replay.
 const en = {
  title:'AI, security and safety.',
- lead:'AI runs inside Droppey Mind. It reads the job record and explains delays in plain language. Site rules decide when a robot can move.',
+ lead:'In this concept, AI runs inside Droppey Mind. It reads the job record and explains delays. Only the site rules can grant a robot permission to move.',
  layers:[
- ['Artificial intelligence','Why is tote 42 waiting?','“A forklift is using the crossing. The robot will wait until the aisle is clear and Pack 03 is ready.” Ask in English or Polish.'],
+ ['Artificial intelligence','Why is tote 42 waiting?','“A forklift is using the crossing. The robot will wait until the aisle is clear and Pack 03 is ready.” '],
  ['Security','Who can release this job?','Only an authorised system can request this move. Mind checks its permissions and records the decision. Asking the AI can’t grant access.'],
  ['Safety','What if the crossing goes quiet?','Without a clear signal, Mind holds the permit. People always have priority. The robot’s own controller handles navigation and onboard safety.']
  ], label:'Inside Droppey Mind', action:'Run simulation', replay:'Transfer 018', type:'Example'
 };
 const plCopy = {
  title:'AI, dostęp i bezpieczeństwo.',
- lead:'W Droppey Mind działa sztuczna inteligencja. Na podstawie zapisu zadania wyjaśnia przyczyny postoju. O zgodzie na przejazd decydują zasady magazynu.',
+ lead:'W tym przykładzie AI działa w Droppey Mind. Wyjaśnia przyczynę postoju na podstawie zapisu zadania. O zgodzie na przejazd decydują wyłącznie zasady magazynu.',
  layers:[
- ['Sztuczna inteligencja','Dlaczego pojemnik 42 czeka?','„Przez skrzyżowanie przejeżdża wózek widłowy. Robot poczeka, aż droga będzie wolna, a stanowisko Pack 03 gotowe”. Pytania można zadawać po polsku lub angielsku.'],
+ ['Sztuczna inteligencja','Dlaczego pojemnik 42 czeka?','„Przez skrzyżowanie przejeżdża wózek widłowy. Robot poczeka, aż droga będzie wolna, a stanowisko Pack 03 gotowe”. '],
  ['Kontrola dostępu','Kto może zlecić przejazd?','Tylko uprawniony system może zlecić ten przejazd. Mind sprawdza uprawnienia i zapisuje decyzję. AI nie może nadać dostępu.'],
  ['Bezpieczeństwo ruchu','Co w razie braku sygnału?','Bez potwierdzenia, że droga jest wolna, Mind wstrzymuje zgodę. Ludzie zawsze mają pierwszeństwo. Sterownik robota odpowiada za nawigację i lokalne funkcje bezpieczeństwa.']
  ], label:'Jak działa Droppey Mind', action:'Uruchom symulację', replay:'Transfer 018', type:'Przykład'

@@ -158,14 +158,14 @@ export const library = [
     "page": "status",
     "pl": false,
     "title": "Product status",
-    "description": "We are testing workflows in simulation and reviewing first pilot sites. No live fleet data is displayed here.",
-    "body": "<div class=\"library\"><section class=\"wrap intro\"><h1>Product status</h1><div><p>We are testing workflows in simulation and reviewing first pilot sites. No live fleet data is displayed here.</p><a class=\"primary\" href=\"mailto:ayodeji@droppey.com?subject=Product%20status\">Ask about availability<svg class=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div></section></div>"
+    "description": "We are testing workflows in simulation and looking for a first pilot site. No live fleet data is displayed here.",
+    "body": "<div class=\"library\"><section class=\"wrap intro\"><h1>Product status</h1><div><p>We are testing workflows in simulation and looking for a first pilot site. No live fleet data is displayed here.</p><a class=\"primary\" href=\"mailto:ayodeji@droppey.com?subject=Product%20status\">Ask about availability<svg class=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div></section></div>"
   },
   {
     "page": "status",
     "pl": true,
     "title": "Stan produktu",
-    "description": "Testujemy procesy w symulacji i oceniamy pierwsze obiekty pilotażowe. Nie pokazujemy tutaj danych z działającej floty.",
-    "body": "<div class=\"library\"><section class=\"wrap intro\"><h1>Stan produktu</h1><div><p>Testujemy procesy w symulacji i oceniamy pierwsze obiekty pilotażowe. Nie pokazujemy tutaj danych z działającej floty.</p><a class=\"primary\" href=\"mailto:ayodeji@droppey.com?subject=Stan%20produktu\">Zapytaj o dostępność<svg class=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div></section></div>"
+    "description": "Testujemy procesy w symulacji i szukamy miejsca na pierwszy pilotaż. Nie pokazujemy tutaj danych z działającej floty.",
+    "body": "<div class=\"library\"><section class=\"wrap intro\"><h1>Stan produktu</h1><div><p>Testujemy procesy w symulacji i szukamy miejsca na pierwszy pilotaż. Nie pokazujemy tutaj danych z działającej floty.</p><a class=\"primary\" href=\"mailto:ayodeji@droppey.com?subject=Stan%20produktu\">Zapytaj o dostępność<svg class=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div></section></div>"
   }
 ];

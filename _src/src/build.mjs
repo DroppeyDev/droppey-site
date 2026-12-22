@@ -7,7 +7,7 @@ import { sub } from '../sub/sub.mjs';
 import { redirects } from './redirects.mjs';
 import {mindCore, inspector} from './enhance.mjs';
 import {strip,regulations} from '../standards/standards.mjs';
-import {fleet,payload} from './fleet.mjs';
+import {fleet,payload,fleetMenu} from './fleet.mjs';
 import {library} from '../library/library.mjs';
 
 const src = path.dirname(fileURLToPath(import.meta.url));
@@ -35,7 +35,7 @@ const down=icon('M12 2v19M5 14l7 7 7-7','south');
 const tri='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4.6 2.2a.8.8 0 0 0-1.2.7v10.2a.8.8 0 0 0 1.2.7l8.4-5.1a.8.8 0 0 0 0-1.4Z"/></svg>';
 const eyebrow=t=>`<div class="kicker">${t}</div>`;
 const link=(url,txt,cls='textlink',arrow=diagonal)=>`<a class="${cls}" href="${url}"><span>${txt}</span>${arrow}</a>`;
-const slides=['studio','crossing','receipt'];
+const slides=['floor','crossing','receipt'];
 const img=(a,name,alt,eager=false)=>`<picture><source media="(max-width: 760px)" srcset="${a}visuals/${name}-sm.webp${name==='studio'?'?v=3':''}"><img decoding="async" width="1672" height="941" src="${a}visuals/${name}.webp${name==='studio'?'?v=3':''}" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'}></picture>`;
 const lightboxButton=(c,short=false)=>`<button class="film-btn js-only" data-film><span class="roundplay">${tri}</span><span>${short?c.filmShort:c.film}</span></button>`;
 function header({c,pl,page,top,base,a}){
@@ -43,7 +43,7 @@ function header({c,pl,page,top,base,a}){
  const links=c.nav.slice(0,4).map((text,i)=>[text,base+paths[i+1]+'/index.html',paths[i+1]===page]);
  links.splice(1,0,[pl?'AI i bezpieczeństwo':'AI & safety',page==='droppey-mind'||page===''?'#mind':base+'index.html#mind']);
  links.splice(1,0,[pl?'Floty':'Fleets',page==='droppey-mind'||page===''?'#fleet':base+'index.html#fleet']);
- const navLinks=links.map(([text,url,active])=>`<a href="${url}" ${active?'aria-current="page"':''}><span><span>${text}</span><span aria-hidden="true">${text}</span></span></a>`).join('');
+ const navLinks=links.map(([text,url,active],i)=>i===1?fleetMenu({pl,a,url,text}):`<a href="${url}" ${active?'aria-current="page"':''}><span><span>${text}</span><span aria-hidden="true">${text}</span></span></a>`).join('');
  return `<a class="skip" href="#main">${c.skip}</a><header class="mast" id="mast"><div class="bar shell">
  <a href="${base}index.html" class="brand" aria-label="${c.mark}"><img width="171" height="14" alt="Droppey" src="${a}wordmark.svg"></a>
  <nav id="nav" aria-label="${c.navtitle}">${navLinks}</nav>
@@ -57,11 +57,11 @@ function hero({c,base,a,pl}){
  <div class="hero-shade"></div>
  <div class="hero-deck shell"><div class="deck-in">
  <div class="scene-text" aria-live="polite">${c.chapters.map(([label,x,y,p],i)=>`<div class="hero-title" ${i?'hidden':''}>${eyebrow(label)}<${i?'h2':'h1'}><span>${x}</span> <span>${y}</span></${i?'h2':'h1'}><p>${p}</p></div>`).join('')}</div>
- <div class="duo">${link('#fleet',pl?'Zobacz floty':'See mixed fleets','btn primary',down)}${lightboxButton(c,true)}<noscript><a href="#see-it">${c.try}</a></noscript></div>
+ <div class="duo">${link('#fleet',pl?'Zobacz floty':'See mixed fleets','btn primary',down)}<button class="film-btn js-only" data-watch-mind><span class="roundplay">${tri}</span><span>${pl?'Zobacz Mind':'Watch Mind'}</span></button><noscript><a href="#see-it">${c.try}</a></noscript></div>
  </div></div>
- <button class="spot js-only" data-film aria-hidden="true" tabindex="-1" aria-label="${c.filmShort}"><span>${tri}<b>3D</b></span></button>
+ <button class="spot js-only" data-watch-mind aria-hidden="true" tabindex="-1" aria-label="${c.filmShort}"><span>${tri}<b>12s</b></span></button>
  <div class="rail shell"><a class="scrolldown" href="#fleet">${down}<span>${c.explore}</span></a>
- <div class="frames"><span class="frame-id"><span>${c.concept}</span><b>${c.chapters[0][4]} · 150 kg</b></span><div class="frame-controls js-only"><button aria-label="${c.previous}" data-jump="-1">${prev}</button><button aria-label="${c.next}" data-jump="1">${next}</button></div></div></div>
+ <div class="frames"><span class="frame-id"><span>${c.concept}</span><b>${c.chapters[0][4]}</b></span><div class="frame-controls js-only"><button aria-label="${c.previous}" data-jump="-1">${prev}</button><button aria-label="${c.next}" data-jump="1">${next}</button></div></div></div>
  <div class="hero-index js-only">${c.chapters.map(([title],i)=>`<button data-index="${i}" aria-label="${title}" aria-pressed="${i===0}"><i></i></button>`).join('')}</div>
  </section>`
 }
@@ -123,7 +123,7 @@ function footer({c,base,a,pl}){
  [['about',c.nav[2]],['careers',pl?'Kariera':'Careers'],['press-kit',pl?'Dla mediów':'Press kit'],['contact',c.nav[3]]]
  ];
  return `<footer class="foot shell"><div class="foot-row"><div><a href="${base}index.html" aria-label="${c.mark}"><img src="${a}wordmark.svg" width="180" height="15" alt="Droppey"></a><a href="mailto:ayodeji@droppey.com">ayodeji@droppey.com</a></div>
- ${columns.map(col=>`<div class="foot-links">${col.map(([key,n])=>`<a href="${base+(key.includes('#')?key.replace('/#','/index.html#'):key+'/index.html')}">${n}</a>`).join('')}</div>`).join('')}<div class="social">${link('https://www.linkedin.com/company/droppeyhq/','LinkedIn')}${link('https://x.com/droppeyhq','X')}</div><a href="#top" class="back-top" aria-label="${c.top}">${down}</a></div>
+ ${columns.map(col=>`<div class="foot-links">${col.map(([key,n])=>`<a href="${base+(key.includes('#')?key.replace('/#','/index.html#'):key+'/index.html')}">${n}</a>`).join('')}</div>`).join('')}<div class="social">${link('https://www.linkedin.com/company/droppey/','LinkedIn')}${link('https://x.com/droppeyhq','X')}</div><a href="#top" class="back-top" aria-label="${c.top}">${down}</a></div>
  <div class="fine"><span>© 2026 Droppey</span><a href="${base}status/index.html">Status</a><a href="${base}investors/index.html">${pl?'Inwestorzy':'Investors'}</a><a href="${base}privacy/index.html">${c.nav[4]}</a><a href="${base}legal/cookies/index.html">Cookies</a><a href="${base}terms/index.html">${c.nav[5]}</a></div><div class="giant" aria-hidden="true"><img src="${a}wordmark.svg" loading="lazy" alt="" width="8608" height="680"></div></footer>`
 }
 function make(page,pl,entry){
@@ -138,7 +138,7 @@ function make(page,pl,entry){
  const schema={'@context':'https://schema.org','@graph':[
  {'@type':'WebSite',url:baseURL,name:'Droppey',inLanguage:['en','pl']},
  ...(!missing?[{'@type':'WebPage',url:canonicalURL,name:title,description:desc,inLanguage:lang}]:[]),
- {'@type':'Organization',name:'Droppey',url:baseURL,logo:baseURL+'assets/icon-512.png',sameAs:['https://www.linkedin.com/company/droppeyhq/','https://x.com/droppeyhq']},
+ {'@type':'Organization',name:'Droppey',url:baseURL,logo:baseURL+'assets/icon-512.png',sameAs:['https://www.linkedin.com/company/droppey/','https://x.com/droppeyhq']},
  ...(idx<=1?[{'@type':'Product',name:'Droppey Mind',description:c.metas[0],brand:{'@type':'Brand',name:'Droppey'}}]:[]),
  ...(idx===1?[{'@type':'FAQPage',mainEntity:c.questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])]};
  let body=entry?entry.body:idx===0?hero(ctx)+strip(ctx)+fleet(ctx)+story(ctx)+mindCore(ctx)+security(ctx)+regulations(ctx)+replay(ctx)+hardware(ctx)+pilot(ctx):
@@ -159,9 +159,9 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${missing?baseURL:canonicalURL}"><meta property="og:image" content="https://droppey.com/assets/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${a}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${a}icon-180.png"><link rel="manifest" href="${top}site.webmanifest">
 <link rel="preload" href="${a}fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-${pl?`<link rel="preload" href="${a}fonts/syne-latin-ext.woff2" as="font" type="font/woff2" crossorigin>`:''}<link rel="stylesheet" href="${a}fonts/fonts.css"><link rel="stylesheet" href="${a}site.css?v=3"><link rel="stylesheet" href="${a}${part}.css">
+${pl?`<link rel="preload" href="${a}fonts/syne-latin-ext.woff2" as="font" type="font/woff2" crossorigin>`:''}<link rel="stylesheet" href="${a}fonts/fonts.css"><link rel="stylesheet" href="${a}site.css?v=5"><link rel="stylesheet" href="${a}${part}.css?v=4">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<script defer src="${a}site.js?v=3"></script>${entry?'':`<script defer src="${a}${part}.js"></script>`}
+<script defer src="${a}site.js?v=5"></script>${entry?'':`<script defer src="${a}${part}.js?v=4"></script>`}
 </head><body data-page="${page||'home'}">${header(ctx)}<main id="main">${body}</main>${footer(ctx)}${!entry&&idx<=1?filmPlayer(ctx):''}</body></html>`);
 }
 for (const pl of [false,true])for(const page of paths)make(page,pl);

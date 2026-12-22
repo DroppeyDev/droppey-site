@@ -1,3 +1,5 @@
+import {team} from './team.mjs';
+
 // Supporting page content. Polish copy should be reviewed by a native editor.
 // Based on DroppeyDev/droppey-site/_src/legal.json, updated for direct enquiries.
 const policies = {
@@ -64,17 +66,16 @@ const copy = {
     unavailable: 'The form is temporarily unavailable. Your message is still here. Please try again later.',
     long: 'Please shorten this entry.', invalid: 'Please check the highlighted field.',
     empty: 'Please enter a response.', emailHint: 'Enter an email address with a full domain name.',
-    aboutLabel: 'About Droppey', aboutTitle: 'One Mind controls every fleet.',
-    aboutLead: 'We’re building Droppey Mind, the secure, safety-first control layer for warehouse floors. It brings robots of any brand under one set of operating rules.',
+    aboutLabel: 'About Droppey', aboutTitle: 'The people behind Droppey',
+    aboutLead: 'We’re building Droppey Mind to coordinate people, forklifts and robots across brands. Two questions from the factory floor guide us. Who moves first? How do we know the right load arrived?',
     warehouseCaption: 'Concept', warehouseAlt: 'Concept view of a shared warehouse floor.',
     missionLabel: 'Our work', missionTitle: 'Permission before movement. Proof after delivery.',
     missionText: [
       'A robot carrying a rush order and a second robot returning empty containers approach the same aisle. Their fleet managers work independently. Droppey Mind sees both requests.',
-      'Mind checks permissions, clears one route and holds the other. AI explains the wait. People always have priority, and each robot keeps its own safety controls.',
-      'A receiving scan closes the job. The signed record shows who requested the move, why it was cleared and when the team took delivery.'
+      'Mind checks permissions, clears one route and holds the other. People always have priority, and each robot keeps its own safety controls.',
+      'A receiving scan closes the job. In this example, the signed job record shows who requested the move, why it was cleared and when the team took delivery.'
     ],
-    team: 'The people behind Droppey', teamCopy: 'The founders work with a small robotics and partnerships team in Poland. Their background spans cybersecurity, AI and robotics.',
-    ceo: 'Co-founder & CEO', cto: 'Co-founder & CTO', mindLink: 'Explore Droppey Mind',
+    mindLink: 'Explore Droppey Mind',
     privacy: 'Privacy policy', terms: 'Terms of use', legal: 'Legal'
   },
   pl: {
@@ -130,17 +131,16 @@ const copy = {
     unavailable: 'Formularz jest chwilowo niedostępny. Treść pozostała w formularzu. Spróbuj ponownie później.',
     long: 'Skróć treść tego pola.', invalid: 'Sprawdź zaznaczone pole.',
     empty: 'Uzupełnij to pole.', emailHint: 'Podaj adres e-mail z pełną nazwą domeny.',
-    aboutLabel: 'O Droppey', aboutTitle: 'Jeden Mind steruje wszystkimi flotami.',
-    aboutLead: 'Tworzymy Droppey Mind, system bezpiecznego sterowania ruchem w magazynie. Roboty różnych producentów działają według tych samych zasad.',
+    aboutLabel: 'O Droppey', aboutTitle: 'Kto tworzy Droppey',
+    aboutLead: 'Tworzymy Droppey Mind, by koordynować pracę ludzi, wózków i robotów różnych marek. Na hali produkcyjnej liczą się dwa pytania. Kto może ruszyć i skąd wiemy, że dotarł właściwy ładunek?',
     warehouseCaption: 'Koncepcja', warehouseAlt: 'Wizualizacja wspólnej przestrzeni magazynowej.',
     missionLabel: 'Nasza praca', missionTitle: 'Zgoda przed ruchem. Dowód po dostawie.',
     missionText: [
       'Robot z pilnym zamówieniem i drugi z pustymi pojemnikami zbliżają się do tej samej alejki. Systemy flotowe działają niezależnie. Droppey Mind widzi oba zgłoszenia.',
-      'Mind sprawdza uprawnienia, zezwala na jeden przejazd i wstrzymuje drugi. AI wyjaśnia przyczynę postoju. Ludzie mają pierwszeństwo, a każdy robot zachowuje własne funkcje bezpieczeństwa.',
-      'Skan przy odbiorze zamyka zadanie. Podpisany zapis wskazuje, kto zlecił przejazd, dlaczego wydano zgodę i kiedy odebrano ładunek.'
+      'Mind sprawdza uprawnienia, zezwala na jeden przejazd i wstrzymuje drugi. Ludzie mają pierwszeństwo, a każdy robot zachowuje własne funkcje bezpieczeństwa.',
+      'Skan przy odbiorze zamyka zadanie. W tym przykładzie podpisany zapis wskazuje, kto zlecił przejazd, dlaczego wydano zgodę i kiedy odebrano ładunek.'
     ],
-    team: 'Zespół Droppey', teamCopy: 'Założyciele współpracują z niewielkim zespołem ds. robotyki i partnerstw w Polsce. Mają doświadczenie w cyberbezpieczeństwie, sztucznej inteligencji i robotyce.',
-    ceo: 'Współzałożyciel i CEO', cto: 'Współzałożyciel i CTO', mindLink: 'Poznaj Droppey Mind',
+    mindLink: 'Poznaj Droppey Mind',
     privacy: 'Polityka prywatności', terms: 'Regulamin', legal: 'Informacje prawne'
   }
 };
@@ -248,7 +248,7 @@ function contact(c, base) {
       <p>${c.contactLead}</p>
       ${link('mailto:' + email, email, 'sp-email')}
       <div class="sp-socials">
-        ${link('https://www.linkedin.com/company/droppeyhq/', 'LinkedIn')}
+        ${link('https://www.linkedin.com/company/droppey/', 'LinkedIn')}
         ${link('https://x.com/droppeyhq', 'X')}
       </div>
     </div>
@@ -258,12 +258,13 @@ function contact(c, base) {
   </div>`;
 }
 
-function about(c, base) {
+function about(c, base, pl) {
   return `
-    <div class="sp-hero sp-split">
+    <div id="team" class="sp-hero sp-split team-hero">
       <div>${heading(c.aboutLabel, c.aboutTitle)}</div>
       <div class="sp-lead"><p>${c.aboutLead}</p></div>
     </div>
+    ${team(pl)}
     <figure class="sp-scene">
       <img src="__WAREHOUSE__" alt="${c.warehouseAlt}" width="1920" height="1080" fetchpriority="high">
       <figcaption>${c.warehouseCaption}</figcaption>
@@ -273,13 +274,6 @@ function about(c, base) {
       <div>${c.missionText.map(t => `<p>${t}</p>`).join('')}
         ${link(base + 'droppey-mind/index.html', c.mindLink, 'sp-action')}
       </div>
-    </section>
-    <section class="sp-panel sp-split sp-team">
-      <div><h2>${c.team}</h2><p>${c.teamCopy}</p></div>
-      <dl>
-        <div><dt>Ayodeji Olatunbosun</dt><dd>${c.ceo}</dd></div>
-        <div><dt>Huseynbala Qurbanli</dt><dd>${c.cto}</dd></div>
-      </dl>
     </section>`;
 }
 
@@ -293,7 +287,7 @@ function policy(page, c, pl) {
 
 export function sub(page, pl, base) {
   const c = pl ? copy.pl : copy.en;
-  const content = page === 'pilot' ? pilot(c, base, pl) : page === 'about' ? about(c, base) :
+  const content = page === 'pilot' ? pilot(c, base, pl) : page === 'about' ? about(c, base, pl) :
     page === 'contact' ? contact(c, base) : policy(page, c, pl);
   return `<div class="sp-wrap" lang="${pl ? 'pl' : 'en'}">${content}</div>`;
 }

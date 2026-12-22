@@ -86,3 +86,46 @@
  });
  update();check();
 })();
+
+(() => {
+  const track = document.querySelector('.exp-window');
+  if (!track) return;
+  const toggle = document.querySelector('.exp-toggle');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const list = track.querySelector('ul');
+  const repeat = list.cloneNode(true);
+  repeat.setAttribute('aria-hidden', 'true');
+  track.append(repeat);
+  track.classList.add('loop');
+  let frame, last, position, width, visible = true, hover = false, paused = motion.matches;
+  function tick(time) {
+    position = (position + Math.min(time - last, 60) * .036) % width;
+    last = time;
+    track.scrollLeft = position;
+    frame = requestAnimationFrame(tick);
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    toggle.dataset.paused = String(paused);
+    toggle.setAttribute('aria-label', paused ? toggle.dataset.play : toggle.dataset.pause);
+    if (paused || hover || !visible || document.hidden || !width) return;
+    position = track.scrollLeft;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  function stop() { paused = true; refresh(); }
+  function measure() { width = list.getBoundingClientRect().width; refresh(); }
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(list);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting; refresh();
+  }).observe(track);
+  toggle.addEventListener('click', () => { paused = !paused; refresh(); });
+  track.addEventListener('mouseenter', () => { hover = true; refresh(); });
+  track.addEventListener('mouseleave', () => { hover = false; refresh(); });
+  track.addEventListener('focus', stop);
+  track.addEventListener('pointerdown', stop);
+  track.addEventListener('wheel', e => { if (e.deltaX) stop(); }, {passive:true});
+  document.addEventListener('visibilitychange', refresh);
+  motion.addEventListener('change', () => { if (motion.matches) stop(); });
+})();

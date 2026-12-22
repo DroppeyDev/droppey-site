@@ -66,6 +66,8 @@ for (const [file, value] of refs) {
     const url = new URL(value, origin + '/' + file);
     if (url.origin !== origin) continue;
     const target = decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '');
+    // The standalone digital shadow is deployed separately in the Pages repository.
+    if (value === 'https://droppey.com/shadow/' && !files.has(target)) continue;
     if (!files.has(target) || !statSync(join(root, target)).size) throw Error('missing or empty file');
     const hash = decodeURIComponent(url.hash.slice(1));
     if (hash && ids.has(target) && !ids.get(target).has(hash)) throw Error('missing anchor');
