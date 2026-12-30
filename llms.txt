@@ -1,25 +1,3 @@
 # Droppey Mind
 
-Physical work coordination for warehouses and retail. The fleet diagram is a simulation.
-
-https://droppey.com/
-https://droppey.com/droppey-mind/
-https://droppey.com/industries/
-https://droppey.com/solutions/
-https://droppey.com/fleet/
-https://droppey.com/digital-shadow/
-https://droppey.com/pilot/
-https://droppey.com/contact/
-https://droppey.com/docs/
-https://droppey.com/docs/pilot/
-https://droppey.com/docs/integration/
-https://droppey.com/docs/job-record/
-https://droppey.com/doctrine/
-https://droppey.com/about/
-https://droppey.com/careers/
-https://droppey.com/investors/
-https://droppey.com/status/
-https://droppey.com/press-kit/
-https://droppey.com/privacy/
-https://droppey.com/terms/
-https://droppey.com/legal/cookies/
+Coming soon. https://droppey.com/
